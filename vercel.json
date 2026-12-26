@@ -2,7 +2,7 @@
 	"version": 2,
 	"name": "morganhairextensions",
 	"installCommand": "bun install && bun run build shared",
-	"buildCommand": "bun run build admin && bun run build web",
+	"buildCommand": "bun x ng build admin && bun x ng build web",
 	"framework": "angular",
 	"rewrites": [
 		{
