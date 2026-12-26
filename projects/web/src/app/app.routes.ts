@@ -58,4 +58,28 @@ export const routes: Routes = [
 		title: "The story behind every hair strand",
 		loadComponent: () => import("./about/about.page").then((m) => m.AboutPage),
 	},
+	{
+		path: "privacy-policy",
+		title: "Privacy Policy | Morgan Hair",
+		loadComponent: () =>
+			import("./privacy-policy/privacy-policy.page").then(
+				(m) => m.PrivacyPolicyPage,
+			),
+	},
+	{
+		path: "terms-and-conditions",
+		title: "Terms and Conditions | Morgan Hair",
+		loadComponent: () =>
+			import("./terms-and-conditions/terms-and-conditions.page").then(
+				(m) => m.TermsAndConditionsPage,
+			),
+	},
+	{
+		path: "refund-policy",
+		title: "Refund Policy | Morgan Hair",
+		loadComponent: () =>
+			import("./refund-policy/refund-policy.page").then(
+				(m) => m.RefundPolicyPage,
+			),
+	},
 ];
