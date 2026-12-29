@@ -1,17 +1,17 @@
 <mat-sidenav-container>
 	<mat-sidenav #sidenav mode="over" position="end" [fixedInViewport]="true">
-		<web-cart class="max-h-full size-full" (close)="sidenav.close()"></web-cart>
+		<web-cart class="size-full max-h-full" (close)="sidenav.close()"></web-cart>
 	</mat-sidenav>
 	<mat-sidenav-content>
-		<div class="flex relative flex-col w-full min-h-screen">
+		<div class="relative flex min-h-screen w-full flex-col">
 			<!-- TopNavBar -->
 			<header
 				class="sticky top-0 z-50 w-full border-b border-(--mat-sys-outline) bg-(--mat-sys-surface-container-highest)/80 backdrop-blur-sm"
 			>
-				<div class="container px-4 mx-auto">
-					<div class="flex justify-between items-center py-4 whitespace-nowrap">
-						<a routerLink="/" class="flex gap-4 items-center">
-							<div class="size-6 text-text-light dark:text-text-dark">
+				<div class="container mx-auto px-4">
+					<div class="flex items-center justify-between py-4 whitespace-nowrap">
+						<a routerLink="/" class="flex items-center gap-4">
+							<div class="text-text-light dark:text-text-dark size-6">
 								<svg
 									fill="none"
 									viewbox="0 0 48 48"
@@ -32,31 +32,31 @@
 									</defs>
 								</svg>
 							</div>
-							<h2 class="text-2xl font-bold font-display">Morgan Hair</h2>
+							<h2 class="font-display text-2xl font-bold">Morgan Hair</h2>
 						</a>
-						<nav class="hidden gap-9 items-center lg:flex">
+						<nav class="hidden items-center gap-9 lg:flex">
 							<a
-								class="text-sm font-medium hover:text-primary"
+								class="hover:text-primary text-sm font-medium"
 								routerLink="/shop"
 								>Wigs</a
 							>
-							<a class="text-sm font-medium hover:text-primary" href="#"
+							<a class="hover:text-primary text-sm font-medium" href="#"
 								>Accessories</a
 							>
 							<a
-								class="text-sm font-medium hover:text-primary"
+								class="hover:text-primary text-sm font-medium"
 								routerLink="/contact"
 								>Contact</a
 							>
 							<a
-								class="text-sm font-medium hover:text-primary"
+								class="hover:text-primary text-sm font-medium"
 								routerLink="/about"
 								>About Us</a
 							>
 						</nav>
 						<div class="flex gap-2 *:*:text-lg">
 							<button
-								class="flex justify-center items-center w-10 h-10 bg-transparent cursor-pointer text-text-light dark:text-text-dark dark:hover:bg-white/5 hover:bg-black/5"
+								class="text-text-light dark:text-text-dark flex h-10 w-10 cursor-pointer items-center justify-center bg-transparent hover:bg-black/5 dark:hover:bg-white/5"
 							>
 								<span
 									class="icon-[material-symbols--search]"
@@ -65,7 +65,7 @@
 								></span>
 							</button>
 							<button
-								class="flex justify-center items-center w-10 h-10 bg-transparent cursor-pointer text-text-light dark:text-text-dark dark:hover:bg-white/5 hover:bg-black/5"
+								class="text-text-light dark:text-text-dark flex h-10 w-10 cursor-pointer items-center justify-center bg-transparent hover:bg-black/5 dark:hover:bg-white/5"
 							>
 								<span
 									class="icon-[material-symbols--person-outline]"
@@ -74,7 +74,7 @@
 								></span>
 							</button>
 							<button
-								class="flex justify-center items-center w-10 h-10 bg-transparent cursor-pointer text-text-light dark:text-text-dark dark:hover:bg-white/5 hover:bg-black/5"
+								class="text-text-light dark:text-text-dark flex h-10 w-10 cursor-pointer items-center justify-center bg-transparent hover:bg-black/5 dark:hover:bg-white/5"
 								(click)="sidenav.toggle()"
 								[matBadge]="cartItems()"
 								[matBadgeHidden]="cartItems() < 1"
@@ -90,20 +90,22 @@
 					</div>
 				</div>
 				@if (loading()) {
-				<mat-progress-bar mode="indeterminate"/>}
+				<mat-progress-bar mode="indeterminate" />}
 			</header>
 			<main class="flex-grow">
-				<router-outlet/>
+				<router-outlet />
 			</main>
 			<!-- Footer -->
 			<footer
-				class="w-full border-t bg-(--mat-sys-surface-container-highest) dark:bg-background-dark dark:border-border-dark"
+				class="dark:bg-background-dark dark:border-border-dark w-full border-t bg-(--mat-sys-surface-container-highest)"
 			>
-				<div class="container py-12 px-4 mx-auto">
+				<div class="container mx-auto px-4 py-12">
 					<div class="grid grid-cols-1 gap-8 md:grid-cols-4">
 						<div>
-							<h3 class="text-lg font-bold font-display">Luxe Wigs</h3>
-							<p class="mt-2 text-sm text-text-light/70 dark:text-text-dark/70">
+							<h3 class="font-display text-lg font-bold">
+								Morgan Hair Extensions
+							</h3>
+							<p class="text-text-light/70 dark:text-text-dark/70 mt-2 text-sm">
 								Elevating confidence with premium quality wigs for every style.
 							</p>
 						</div>
@@ -153,13 +155,13 @@
 						</div>
 						<div>
 							<h4 class="font-bold tracking-wider uppercase">Connect</h4>
-							<div class="flex mt-4 space-x-4">
+							<div class="mt-4 flex space-x-4">
 								<a
 									class="text-text-light/80 dark:text-text-dark/80 hover:text-primary"
 									href="#"
 									><svg
 										aria-hidden="true"
-										class="w-6 h-6"
+										class="h-6 w-6"
 										fill="currentColor"
 										viewbox="0 0 24 24"
 									>
@@ -175,7 +177,7 @@
 									href="#"
 									><svg
 										aria-hidden="true"
-										class="w-6 h-6"
+										class="h-6 w-6"
 										fill="currentColor"
 										viewbox="0 0 24 24"
 									>
@@ -189,7 +191,7 @@
 									href="#"
 									><svg
 										aria-hidden="true"
-										class="w-6 h-6"
+										class="h-6 w-6"
 										fill="currentColor"
 										viewbox="0 0 24 24"
 									>
