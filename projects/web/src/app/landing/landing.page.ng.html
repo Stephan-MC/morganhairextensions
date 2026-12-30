@@ -1,75 +1,215 @@
-<!-- HeroSection -->
-<section class="">
-  <div
-    class="flex flex-col justify-center items-start p-8 bg-center bg-no-repeat bg-cover md:p-16 min-h-[60vh]"
-    data-alt="Model wearing a long, elegant blonde wig in a sophisticated setting"
-    style="
-      background-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%),
-        url('/assets/images/hero.png');
-    "
-  >
-    <div class="flex flex-col gap-4 max-w-lg text-left">
-      <h1 class="text-4xl font-bold text-white md:text-6xl font-display">Define Your Style</h1>
-      <h2 class="text-base font-normal text-white md:text-lg">
-        Discover Our Premium Wig Collection
-      </h2>
-    </div>
-    <a
-      class="flex overflow-hidden justify-center items-center px-5 mt-8 h-12 text-sm font-bold tracking-wider text-white uppercase cursor-pointer hover:bg-opacity-90 min-w-[84px] max-w-[480px] bg-primary rounded-none!"
-      matButton="filled"
-      routerLink="/shop"
-    >
-      <span>Shop Now</span>
-    </a>
-  </div>
+<!-- Hero Banner -->
+<section class="relative w-full overflow-hidden bg-inverse-surface">
+	<div
+		class="relative min-h-[480px] lg:min-h-[560px] flex items-center bg-center bg-no-repeat bg-cover"
+		style="background-image: url('/assets/images/hero.png');"
+	>
+		<div
+			class="absolute inset-0 bg-gradient-to-r from-inverse-surface/90 via-inverse-surface/60 to-transparent"
+			aria-hidden="true"
+		></div>
+
+		<div class="relative z-10 max-w-7xl mx-auto w-full px-page-margin py-section">
+			<div class="max-w-xl flex flex-col items-start gap-gutter-md">
+				<span
+					class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container/90 text-on-primary-container px-gutter-md py-gutter-xs font-label text-xs font-semibold"
+				>
+					Atelier Collection 2026
+				</span>
+				<h1
+					class="font-headline text-[32px] leading-[38px] md:text-[52px] md:leading-[60px] font-semibold tracking-tight text-inverse-on-surface"
+				>
+					Define Your Style
+				</h1>
+				<p class="font-body text-base leading-relaxed text-inverse-on-surface/90 max-w-md">
+					Discover our premium virgin and raw human hair wigs, hand-tied with invisible HD lace
+					for effortless movement.
+				</p>
+				<div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+					<a
+						routerLink="/shop"
+						class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[44px] bg-primary-container text-on-primary font-label text-sm font-semibold transition-colors duration-150 hover:bg-primary"
+					>
+						Shop Now
+					</a>
+					<a
+						routerLink="/"
+						fragment="shop-by-style"
+						class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[44px] border border-inverse-on-surface/50 text-inverse-on-surface font-label text-sm font-semibold transition-colors duration-150 hover:bg-inverse-on-surface/10"
+					>
+						Explore Styles
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
-<!-- SectionHeader: New Arrivals -->
-<section class="container py-8 px-4 mx-auto md:py-12">
-  <h2 class="text-3xl font-bold font-display text-text-light dark:text-text-dark">New Arrivals</h2>
+
+<!-- Trust & Quality Strip -->
+<section class="bg-surface-container-low border-b border-outline-variant">
+	<div
+		class="max-w-7xl mx-auto px-page-margin py-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg"
+	>
+		<div class="flex items-center gap-gutter-md">
+			<div
+				class="w-10 h-10 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0"
+			>
+				<span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+			</div>
+			<div>
+				<p class="font-title text-base font-semibold text-on-surface">100% Human Hair</p>
+				<p class="font-body text-xs text-on-surface-variant">
+					Cuticle-aligned virgin &amp; raw strands
+				</p>
+			</div>
+		</div>
+
+		<div class="flex items-center gap-gutter-md">
+			<div
+				class="w-10 h-10 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0"
+			>
+				<span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_cut</span>
+			</div>
+			<div>
+				<p class="font-title text-base font-semibold text-on-surface">Pre-Plucked HD Lace</p>
+				<p class="font-body text-xs text-on-surface-variant">
+					Melts seamlessly into every skin tone
+				</p>
+			</div>
+		</div>
+
+		<div class="flex items-center gap-gutter-md">
+			<div
+				class="w-10 h-10 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0"
+			>
+				<span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+			</div>
+			<div>
+				<p class="font-title text-base font-semibold text-on-surface">Express Worldwide</p>
+				<p class="font-body text-xs text-on-surface-variant">
+					Complimentary shipping over $150
+				</p>
+			</div>
+		</div>
+
+		<div class="flex items-center gap-gutter-md">
+			<div
+				class="w-10 h-10 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0"
+			>
+				<span class="material-symbols-outlined text-[20px]" aria-hidden="true">autorenew</span>
+			</div>
+			<div>
+				<p class="font-title text-base font-semibold text-on-surface">Easy Exchanges</p>
+				<p class="font-body text-xs text-on-surface-variant">
+					Unworn wigs exchanged hassle-free
+				</p>
+			</div>
+		</div>
+	</div>
 </section>
-<!-- ImageGrid: New Arrivals -->
-<section class="container px-4 pb-8 mx-auto md:pb-16">
-  <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-    @for (wig of featuredWigs(); track wig.id) {
-      <web-wig-card [wig]="wig" />
-    }
-  </div>
+
+<!-- New Arrivals Section -->
+<section id="new-arrivals" class="max-w-7xl mx-auto px-page-margin py-section">
+	<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+		<div>
+			<h2 class="font-headline text-[28px] md:text-[36px] font-semibold leading-tight text-on-surface">
+				New Arrivals
+			</h2>
+			<p class="font-body text-sm text-on-surface-variant mt-gutter-xs">
+				Freshly crafted lace front units ready for immediate dispatch.
+			</p>
+		</div>
+
+		<a
+			routerLink="/shop"
+			class="inline-flex items-center gap-gutter-xs font-label text-sm font-semibold text-primary hover:underline shrink-0"
+		>
+			<span>View All Wigs</span>
+			<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+		</a>
+	</div>
+
+	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+		@for (wig of featuredWigs(); track wig.id) {
+			<web-wig-card [wig]="wig" badge="New Arrival" />
+		}
+	</div>
 </section>
-<!-- Category Section -->
-<section class="container py-8 px-4 mx-auto md:py-12">
-  <h2 class="text-3xl font-bold font-display text-text-light dark:text-text-dark">Shop by Style</h2>
+
+<!-- Shop by Style Section -->
+<section id="shop-by-style" class="bg-surface-container-low border-y border-outline-variant py-section">
+	<div class="max-w-7xl mx-auto px-page-margin">
+		<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+			<div>
+				<h2 class="font-headline text-[28px] md:text-[36px] font-semibold leading-tight text-on-surface">
+					Shop by Style
+				</h2>
+				<p class="font-body text-sm text-on-surface-variant mt-gutter-xs">
+					Select your preferred hair grade and cuticle origin.
+				</p>
+			</div>
+			<a
+				routerLink="/shop"
+				class="inline-flex items-center gap-gutter-xs font-label text-sm font-semibold text-primary hover:underline"
+			>
+				<span>Compare Hair Grades</span>
+				<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+			</a>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+			@for (hairType of hairTypes(); track hairType.id) {
+				<a
+					routerLink="/shop"
+					[queryParams]="{ hair_type: hairType.slug }"
+					class="group relative block overflow-hidden bg-inverse-surface border border-outline-variant transition-shadow duration-250 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+				>
+					<div class="aspect-[4/3] w-full overflow-hidden">
+						<img
+							[src]="hairType.thumbnail.url"
+							[alt]="hairType.name"
+							class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+						/>
+					</div>
+					<div
+						class="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/25 to-transparent flex flex-col justify-end p-gutter-lg"
+					>
+						<h3 class="font-headline text-[28px] font-semibold text-inverse-on-surface">
+							{{ hairType.name }}
+						</h3>
+						<p class="font-body text-xs text-inverse-on-surface/90 mt-gutter-xs">
+							Explore {{ hairType.name }} Collection
+						</p>
+					</div>
+				</a>
+			}
+		</div>
+	</div>
 </section>
-<section class="container px-4 pb-8 mx-auto md:pb-16">
-  <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
-    @for (hairType of hairTypes(); track hairType.id) {
-      <a
-        class="flex relative items-end p-6 h-80 text-white bg-center bg-cover group"
-        data-alt="A short, chic pixie-cut wig on a mannequin"
-        routerLink="/shop"
-        [queryParams]="{ hair_type: hairType.slug }"
-        style="
-          background-image:
-            linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6)),
-              url({{ hairType.thumbnail.url }});
-        "
-      >
-        <h3 class="text-2xl font-bold transition-colors font-display group-hover:text-primary">
-          {{ hairType.name }}
-        </h3>
-      </a>
-    }
-  </div>
-</section>
-<!-- SectionHeader: Best Sellers -->
-<section class="container py-8 px-4 mx-auto md:py-12">
-  <h2 class="text-3xl font-bold font-display text-text-light dark:text-text-dark">Best Sellers</h2>
-</section>
-<!-- ImageGrid: Best Sellers -->
-<section class="container px-4 pb-8 mx-auto md:pb-16">
-  <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-    @for (wig of popularWigs(); track wig.id) {
-      <web-wig-card [wig]="wig" />
-    }
-  </div>
+
+<!-- Best Sellers Section -->
+<section id="best-sellers" class="max-w-7xl mx-auto px-page-margin py-section">
+	<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+		<div>
+			<h2 class="font-headline text-[28px] md:text-[36px] font-semibold leading-tight text-on-surface">
+				Best Sellers
+			</h2>
+			<p class="font-body text-sm text-on-surface-variant mt-gutter-xs">
+				Customer-favorite wigs praised for undetectable lace and lasting softness.
+			</p>
+		</div>
+		<a
+			routerLink="/shop"
+			[queryParams]="{ sort: 'popular' }"
+			class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[40px] border border-outline bg-transparent text-primary font-label text-sm font-semibold transition-colors duration-150 hover:bg-surface-container-high shrink-0"
+		>
+			View All Best Sellers
+		</a>
+	</div>
+
+	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+		@for (wig of popularWigs(); track wig.id) {
+			<web-wig-card [wig]="wig" badge="Best Seller" />
+		}
+	</div>
 </section>
