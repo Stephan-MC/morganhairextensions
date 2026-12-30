@@ -2,4 +2,9 @@
 
 :host {
 	display: block;
+
+	.length-chips {
+		--mat-chip-label-text-font: var(--font-mono);
+		--mat-chip-label-text-size: 12px;
+	}
 }

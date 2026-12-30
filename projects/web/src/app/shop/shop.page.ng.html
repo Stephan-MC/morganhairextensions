@@ -100,22 +100,11 @@
 							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
 								Source Grade
 							</h3>
-							<div class="flex flex-wrap gap-1.5">
+							<mat-chip-listbox formControlName="source" aria-label="Source grade filter">
 								@for (source of sources(); track source.id) {
-									<button
-										type="button"
-										[attr.aria-pressed]="isFilterSelected('source', source.name)"
-										(click)="toggleFilter('source', source.name)"
-										[class]="
-											isFilterSelected('source', source.name)
-												? 'px-2.5 py-1.5 bg-primary text-on-primary border border-primary font-label text-xs font-semibold cursor-pointer transition-colors'
-												: 'px-2.5 py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-xs font-semibold hover:bg-surface-container-high cursor-pointer transition-colors'
-										"
-									>
-										{{ source.name }}
-									</button>
+									<mat-chip-option [value]="source.name">{{ source.name }}</mat-chip-option>
 								}
-							</div>
+							</mat-chip-listbox>
 						</div>
 					}
 
@@ -125,22 +114,13 @@
 							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
 								Hair Type
 							</h3>
-							<div class="flex flex-wrap gap-1.5">
+							<mat-chip-listbox formControlName="hair_type" aria-label="Hair type filter">
 								@for (hairType of hairTypes(); track hairType.id) {
-									<button
-										type="button"
-										[attr.aria-pressed]="isFilterSelected('hair_type', hairType.slug || hairType.name)"
-										(click)="toggleFilter('hair_type', hairType.slug || hairType.name)"
-										[class]="
-											isFilterSelected('hair_type', hairType.slug || hairType.name)
-												? 'px-2.5 py-1.5 bg-primary text-on-primary border border-primary font-label text-xs font-semibold cursor-pointer transition-colors'
-												: 'px-2.5 py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-xs font-semibold hover:bg-surface-container-high cursor-pointer transition-colors'
-										"
-									>
+									<mat-chip-option [value]="hairType.slug || hairType.name">
 										{{ hairType.name }}
-									</button>
+									</mat-chip-option>
 								}
-							</div>
+							</mat-chip-listbox>
 						</div>
 					}
 
@@ -150,22 +130,11 @@
 							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
 								Texture
 							</h3>
-							<div class="flex flex-wrap gap-1.5">
+							<mat-chip-listbox formControlName="texture" aria-label="Texture filter">
 								@for (texture of textures(); track texture.id) {
-									<button
-										type="button"
-										[attr.aria-pressed]="isFilterSelected('texture', texture.name)"
-										(click)="toggleFilter('texture', texture.name)"
-										[class]="
-											isFilterSelected('texture', texture.name)
-												? 'px-2.5 py-1.5 bg-primary text-on-primary border border-primary font-label text-xs font-semibold cursor-pointer transition-colors'
-												: 'px-2.5 py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-xs font-semibold hover:bg-surface-container-high cursor-pointer transition-colors'
-										"
-									>
-										{{ texture.name }}
-									</button>
+									<mat-chip-option [value]="texture.name">{{ texture.name }}</mat-chip-option>
 								}
-							</div>
+							</mat-chip-listbox>
 						</div>
 					}
 
@@ -200,22 +169,15 @@
 						<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
 							Length (Inches)
 						</h3>
-						<div class="grid grid-cols-4 gap-1.5">
+						<mat-chip-listbox
+							formControlName="length"
+							aria-label="Length filter"
+							class="length-chips"
+						>
 							@for (length of lengths; track length) {
-								<button
-									type="button"
-									[attr.aria-pressed]="isFilterSelected('length', length)"
-									(click)="toggleFilter('length', length)"
-									[class]="
-										isFilterSelected('length', length)
-											? 'py-1.5 bg-primary text-on-primary border border-primary font-mono text-xs cursor-pointer transition-colors'
-											: 'py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-xs hover:bg-surface-container-high cursor-pointer transition-colors'
-									"
-								>
-									{{ length }}"
-								</button>
+								<mat-chip-option [value]="length">{{ length }}"</mat-chip-option>
 							}
-						</div>
+						</mat-chip-listbox>
 					</div>
 
 					<!-- Price Range Slider -->
@@ -225,9 +187,7 @@
 								Price Range
 							</h3>
 							<span class="font-mono text-xs text-primary tabular-nums">
-								${{ form.controls.filters.controls.min_price.getRawValue() }} – ${{
-									form.controls.filters.controls.max_price.getRawValue()
-								}}
+								${{ draftMinPrice() }} – ${{ draftMaxPrice() }}
 							</span>
 						</div>
 						<mat-slider
@@ -237,8 +197,18 @@
 							[displayWith]="priceLabel"
 							class="w-full!"
 						>
-							<input formControlName="min_price" matSliderStartThumb />
-							<input formControlName="max_price" matSliderEndThumb />
+							<input
+								matSliderStartThumb
+								[value]="draftMinPrice()"
+								(input)="draftMinPrice.set(+$any($event.target).value)"
+								(change)="commitPriceRange()"
+							/>
+							<input
+								matSliderEndThumb
+								[value]="draftMaxPrice()"
+								(input)="draftMaxPrice.set(+$any($event.target).value)"
+								(change)="commitPriceRange()"
+							/>
 						</mat-slider>
 					</div>
 				</div>

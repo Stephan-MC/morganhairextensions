@@ -177,6 +177,109 @@ html {
   --mat-sys-inverse-surface: light-dark(#33302d, #e8e1dc);
   --mat-sys-inverse-on-surface: light-dark(#f7efea, #33302d);
   --mat-sys-inverse-primary: light-dark(#e3c19a, #735a3a);
+
+  // Global shape scale — sharp architectural 0px corners per Morgan Hair Atelier
+  --mat-sys-corner-none: 0px;
+  --mat-sys-corner-extra-small: 0px;
+  --mat-sys-corner-extra-small-top: 0px;
+  --mat-sys-corner-small: 0px;
+  --mat-sys-corner-medium: 0px;
+  --mat-sys-corner-large: 0px;
+  --mat-sys-corner-large-start: 0px;
+  --mat-sys-corner-large-end: 0px;
+  --mat-sys-corner-large-top: 0px;
+  --mat-sys-corner-extra-large: 0px;
+  --mat-sys-corner-extra-large-top: 0px;
+
+  // Buttons (filled, outlined, text, tonal, protected)
+  --mat-button-filled-container-shape: 0px;
+  --mat-button-outlined-container-shape: 0px;
+  --mat-button-protected-container-shape: 0px;
+  --mat-button-text-container-shape: 0px;
+  --mat-button-tonal-container-shape: 0px;
+  --mat-button-filled-container-color: var(--mat-sys-primary);
+  --mat-button-filled-label-text-color: var(--mat-sys-on-primary);
+  --mat-button-outlined-outline-color: var(--mat-sys-outline);
+  --mat-button-outlined-label-text-color: var(--mat-sys-primary);
+  --mat-button-text-label-text-color: var(--mat-sys-primary);
+  --mat-button-filled-label-text-font: 'Raleway', sans-serif;
+  --mat-button-outlined-label-text-font: 'Raleway', sans-serif;
+  --mat-button-text-label-text-font: 'Raleway', sans-serif;
+
+  // Chips (mat-chip-listbox / mat-chip-option)
+  --mat-chip-container-shape-radius: 0px;
+  --mat-chip-outline-color: var(--mat-sys-outline-variant);
+  --mat-chip-elevated-container-color: var(--mat-sys-surface-container-lowest);
+  --mat-chip-label-text-color: var(--mat-sys-on-surface-variant);
+  --mat-chip-label-text-font: 'Raleway', sans-serif;
+  --mat-chip-label-text-weight: 600;
+  --mat-chip-elevated-selected-container-color: var(--mat-sys-primary);
+  --mat-chip-selected-label-text-color: var(--mat-sys-on-primary);
+  --mat-chip-selected-trailing-icon-color: var(--mat-sys-on-primary);
+  --mat-chip-selected-focus-state-layer-color: var(--mat-sys-on-primary);
+  --mat-chip-selected-hover-state-layer-color: var(--mat-sys-on-primary);
+  --mat-chip-with-icon-selected-icon-color: var(--mat-sys-on-primary);
+
+  // Form fields (mat-form-field)
+  --mat-form-field-outlined-container-shape: 0px;
+  --mat-form-field-filled-container-shape: 0px;
+  --mat-form-field-outlined-outline-color: var(--mat-sys-outline);
+  --mat-form-field-outlined-hover-outline-color: var(--mat-sys-primary);
+  --mat-form-field-outlined-focus-outline-color: var(--mat-sys-primary);
+  --mat-form-field-outlined-label-text-color: var(--mat-sys-on-surface-variant);
+  --mat-form-field-outlined-focus-label-text-color: var(--mat-sys-primary);
+  --mat-form-field-filled-container-color: var(--mat-sys-surface-container-low);
+  --mat-form-field-filled-active-indicator-color: var(--mat-sys-outline);
+  --mat-form-field-filled-focus-active-indicator-color: var(--mat-sys-primary);
+
+  // Cards (mat-card)
+  --mat-card-elevated-container-shape: 0px;
+  --mat-card-outlined-container-shape: 0px;
+  --mat-card-filled-container-shape: 0px;
+  --mat-card-elevated-container-color: var(--mat-sys-surface-container-lowest);
+  --mat-card-outlined-container-color: var(--mat-sys-surface-container-lowest);
+  --mat-card-outlined-outline-color: var(--mat-sys-outline-variant);
+
+  // Select, Menu & Dialog surfaces
+  --mat-select-panel-background-color: var(--mat-sys-surface-container-lowest);
+  --mat-menu-container-shape: 0px;
+  --mat-menu-container-color: var(--mat-sys-surface-container-lowest);
+  --mat-dialog-container-shape: 0px;
+  --mat-dialog-container-color: var(--mat-sys-surface-container-lowest);
+
+  // Paginator
+  --mat-paginator-container-background-color: var(--mat-sys-surface-container-lowest);
+  --mat-paginator-container-text-color: var(--mat-sys-on-surface-variant);
+  --mat-paginator-container-text-font: 'Spline Sans Mono', monospace;
+  --mat-paginator-enabled-icon-color: var(--mat-sys-on-surface);
+
+  // Slider
+  --mat-slider-active-track-color: var(--mat-sys-primary);
+  --mat-slider-handle-color: var(--mat-sys-primary);
+  --mat-slider-focus-handle-color: var(--mat-sys-primary);
+  --mat-slider-hover-handle-color: var(--mat-sys-primary);
+  --mat-slider-inactive-track-color: var(--mat-sys-outline-variant);
+  --mat-slider-label-container-color: var(--mat-sys-primary);
+  --mat-slider-label-label-text-color: var(--mat-sys-on-primary);
+
+  // Badge & Progress bar
+  --mat-badge-background-color: var(--mat-sys-primary);
+  --mat-badge-text-color: var(--mat-sys-on-primary);
+  --mat-progress-bar-active-indicator-color: var(--mat-sys-primary);
+  --mat-progress-bar-track-color: var(--mat-sys-surface-container-high);
+
+  // Snackbar
+  --mat-snack-bar-container-shape: 0px;
+  --mat-snack-bar-container-color: var(--mat-sys-inverse-surface);
+  --mat-snack-bar-supporting-text-color: var(--mat-sys-inverse-on-surface);
+  --mat-snack-bar-button-color: var(--mat-sys-inverse-primary);
+
+  // Sidenav
+  --mat-sidenav-container-shape: 0px;
+  --mat-sidenav-container-background-color: var(--mat-sys-surface-container-lowest);
+  --mat-sidenav-container-divider-color: var(--mat-sys-outline-variant);
+  --mat-sidenav-content-background-color: var(--mat-sys-surface);
+  --mat-sidenav-content-text-color: var(--mat-sys-on-surface);
 }
 
 body {
