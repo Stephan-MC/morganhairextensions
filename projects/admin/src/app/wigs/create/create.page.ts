@@ -1,5 +1,5 @@
 import type { HttpErrorResponse } from "@angular/common/http";
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, ChangeDetectionStrategy } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import {
 	FormField,
@@ -31,6 +31,7 @@ import { Color, HairType, Lace, Source, Texture, Wig } from "shared";
 		MatSlideToggleModule,
 	],
 	templateUrl: "./create.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./create.page.scss",
 })
 export class CreatePage {

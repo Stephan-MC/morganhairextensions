@@ -1,5 +1,5 @@
 import { CurrencyPipe } from "@angular/common";
-import { Component, effect, inject, input, linkedSignal } from "@angular/core";
+import { Component, effect, inject, input, linkedSignal, ChangeDetectionStrategy } from "@angular/core";
 import {
 	takeUntilDestroyed,
 	toObservable,
@@ -26,6 +26,7 @@ import { Cart } from "../common/services/cart";
 		MatIconModule,
 	],
 	templateUrl: "./wig.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./wig.page.scss",
 })
 export class WigPage {

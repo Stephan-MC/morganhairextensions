@@ -1,150 +1,316 @@
-<mat-sidenav-container class="py-16 min-h-screen">
-	<mat-sidenav #sidenav class="bg-(--mat-sys-surface)/70! p-2">
-		<aside class="w-full">
-			<div class="flex justify-between items-center mb-6">
-				<h2 class="text-2xl font-bold font-display">Filters</h2>
-				<button matFab class="size-8!" (click)="sidenav.close()">
+<div class="min-h-screen bg-surface pb-24">
+	<!-- Collection Page Header -->
+	<section class="bg-surface-container-low border-b border-outline-variant py-8">
+		<div
+			class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row md:items-end justify-between gap-gutter-md"
+		>
+			<div>
+				<nav
+					aria-label="Breadcrumb"
+					class="flex items-center gap-gutter-xs font-label text-xs font-semibold text-on-surface-variant mb-gutter-sm"
+				>
+					<a routerLink="/" class="hover:text-primary transition-colors">Home</a>
+					<span aria-hidden="true">/</span>
+					<span class="text-on-surface">Shop Collection</span>
+				</nav>
+				<h1
+					class="font-headline text-[28px] md:text-[36px] font-semibold leading-tight text-on-surface"
+				>
+					Our Collection
+				</h1>
+				<p class="font-body text-sm text-on-surface-variant mt-gutter-xs">
+					Find the perfect style that defines you — hand-tied virgin, raw, and single-donor lace
+					wigs.
+				</p>
+			</div>
+
+			<!-- Collection Search Input -->
+			<form [formGroup]="form" class="w-full md:w-80 shrink-0" (submit)="$event.preventDefault()">
+				<label class="relative flex items-center w-full">
 					<span
-						class="icon-[material-symbols--close]"
-						role="img"
+						class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none"
 						aria-hidden="true"
-					></span>
-				</button>
-			</div>
-			<div class="space-y-6">
-				<div>
-					<form [formGroup]="form">
-						<div class="flex flex-col gap-5" formGroupName="filters">
-							<div>
-								<h3 class="mb-3 text-lg font-bold">Hair Type</h3>
-								<mat-chip-listbox formControlName="hair_type">
-									@for (hairType of hairTypes(); track hairType.id) {
-									<mat-chip-option>{{ hairType.name }}</mat-chip-option>}
-								</mat-chip-listbox>
-							</div>
-							<div>
-								<h3 class="mb-3 text-lg font-bold">Color</h3>
-								<mat-chip-listbox formControlName="color">
-									@for (color of colors(); track color.id) {
-									<mat-chip-option
-                      class="color"
-                    [style.--background]="color.code"
-										[style.backgroundColor]="color.code"
-                      class="[&_.mat-mdc-chip-action-label]:hidden!"
-									>{{color.name}}</mat-chip-option>
-									}
-								</mat-chip-listbox>
-							</div>
-							<div>
-								<h3 class="mb-3 text-lg font-bold">Texture</h3>
-								<mat-chip-listbox formControlName="texture">
-									@for (texture of textures(); track texture.id) {
-									<mat-chip-option>{{ texture.name }}</mat-chip-option>}
-								</mat-chip-listbox>
-							</div>
-							<div>
-								<h3 class="mb-3 text-lg font-bold">Source</h3>
-								<mat-chip-listbox formControlName="source">
-									@for (source of sources(); track source.id) {
-									<mat-chip-option>{{ source.name }}</mat-chip-option>}
-								</mat-chip-listbox>
-							</div>
-							<div>
-								<h3 class="mb-3 text-lg font-bold">length</h3>
-								<mat-chip-listbox formControlName="length">
-									@for (length of lengths; track length) {
-									<mat-chip-option>
-                      {{ length }}
-                    </mat-chip-option>
-									}
-								</mat-chip-listbox>
-							</div>
-							<div class="px-2">
-								<h3 class="mb-3 text-lg font-bold">
-                  Price Range (
-                  {{ form.controls.filters.controls.min_price.getRawValue() }} -
-                  {{ form.controls.filters.controls.max_price.getRawValue() }})
-                </h3>
-								<mat-slider
-									min="50"
-									max="600"
-									step="10"
-									[displayWith]="priceLabel"
-									class="w-[90%]!"
-								>
-									<input
-										formControlName="min_price"
-										value="50"
-										matSliderStartThumb
-									>
-									<input
-										formControlName="max_price"
-										value="1000"
-										matSliderEndThumb
-									>
-								</mat-slider>
-							</div>
-						</div>
-					</form>
-				</div>
-			</div>
-		</aside>
-	</mat-sidenav>
-	<mat-sidenav-content>
-		<div class="mb-8 text-center md:mb-12">
-			<h1
-				class="text-4xl font-bold md:text-5xl font-display"
-				(click)="sidenav.toggle()"
-			>
-				Our Collection
-			</h1>
-			<p class="mt-2 text-text-light/80 dark:text-text-dark/80">
-				Find the perfect style that defines you.
-			</p>
-		</div>
-		<div class="flex flex-col gap-8 px-2 md:px-4 lg:gap-12 lg:px-8">
-			<form [formGroup]="form" class="basis-full *:w-full">
-				<mat-form-field>
-					<mat-label>Search</mat-label>
+						>search</span
+					>
 					<input
 						formControlName="q"
-						matInput
-						placeholder="Search name, description, etc.."
-					>
-				</mat-form-field>
+						type="search"
+						placeholder="Search by wig name, color, or lace..."
+						aria-label="Search wigs"
+						class="w-full border border-outline bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm text-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+					/>
+				</label>
 			</form>
-			<div class="flex justify-between items-center mb-6">
-				<div class="flex gap-2 justify-between items-center w-full md:gap-4">
-					<p class="text-sm shrink-0">
-            Showing {{ (wigs().meta.to || 0) - (wigs().meta.from || 0) }} of
-            {{ wigs().meta.total }} wigs
-          </p>
-					<button matButton (click)="sidenav.toggle()">
-						<div class="flex gap-2 items-center">
-							<span>Filters</span>
-							<span
-								class="icon-[octicon--settings]"
-								role="img"
-								aria-hidden="true"
-							></span>
-						</div>
+		</div>
+	</section>
+
+	<!-- Main Filter Sidebar + Product Grid -->
+	<div
+		class="max-w-7xl mx-auto px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+	>
+		<!-- Mobile Backdrop Scrim -->
+		@if (mobileFiltersOpen()) {
+			<div
+				class="fixed inset-0 z-40 bg-black/40 backdrop-blur-[1px] lg:hidden"
+				aria-hidden="true"
+				(click)="mobileFiltersOpen.set(false)"
+			></div>
+		}
+
+		<!-- Left Filter Sidebar (Sticky on Desktop, Slide-Over Drawer on Mobile) -->
+		<aside
+			aria-label="Collection filters"
+			[class]="
+				mobileFiltersOpen()
+					? 'fixed inset-y-0 left-0 z-50 w-full max-w-xs overflow-y-auto shadow-2xl flex lg:inset-auto lg:z-auto lg:w-auto lg:max-w-none lg:shadow-none lg:col-span-3 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto bg-surface-container-lowest border-r lg:border border-outline-variant p-6 flex-col gap-6'
+					: 'hidden lg:flex lg:col-span-3 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto bg-surface-container-lowest border border-outline-variant p-6 flex-col gap-6'
+			"
+		>
+			<div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+				<div class="flex items-center gap-gutter-xs">
+					<span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true"
+						>tune</span
+					>
+					<h2 class="font-headline text-xl font-semibold text-on-surface">Filters</h2>
+				</div>
+				<div class="flex items-center gap-3">
+					<button
+						type="button"
+						(click)="clearFilters()"
+						class="font-label text-xs font-semibold text-primary hover:underline cursor-pointer"
+					>
+						Clear all
+					</button>
+					<button
+						type="button"
+						aria-label="Close filters"
+						(click)="mobileFiltersOpen.set(false)"
+						class="lg:hidden inline-flex items-center justify-center w-8 h-8 text-on-surface-variant hover:text-primary cursor-pointer"
+					>
+						<span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
 					</button>
 				</div>
 			</div>
+
+			<form [formGroup]="form" class="flex flex-col gap-6">
+				<div formGroupName="filters" class="flex flex-col gap-6">
+					<!-- Source Grade -->
+					@if (sources().length > 0) {
+						<div class="flex flex-col gap-gutter-sm">
+							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
+								Source Grade
+							</h3>
+							<div class="flex flex-wrap gap-1.5">
+								@for (source of sources(); track source.id) {
+									<button
+										type="button"
+										[attr.aria-pressed]="isFilterSelected('source', source.name)"
+										(click)="toggleFilter('source', source.name)"
+										[class]="
+											isFilterSelected('source', source.name)
+												? 'px-2.5 py-1.5 bg-primary text-on-primary border border-primary font-label text-xs font-semibold cursor-pointer transition-colors'
+												: 'px-2.5 py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-xs font-semibold hover:bg-surface-container-high cursor-pointer transition-colors'
+										"
+									>
+										{{ source.name }}
+									</button>
+								}
+							</div>
+						</div>
+					}
+
+					<!-- Hair Type -->
+					@if (hairTypes().length > 0) {
+						<div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-4">
+							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
+								Hair Type
+							</h3>
+							<div class="flex flex-wrap gap-1.5">
+								@for (hairType of hairTypes(); track hairType.id) {
+									<button
+										type="button"
+										[attr.aria-pressed]="isFilterSelected('hair_type', hairType.slug || hairType.name)"
+										(click)="toggleFilter('hair_type', hairType.slug || hairType.name)"
+										[class]="
+											isFilterSelected('hair_type', hairType.slug || hairType.name)
+												? 'px-2.5 py-1.5 bg-primary text-on-primary border border-primary font-label text-xs font-semibold cursor-pointer transition-colors'
+												: 'px-2.5 py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-xs font-semibold hover:bg-surface-container-high cursor-pointer transition-colors'
+										"
+									>
+										{{ hairType.name }}
+									</button>
+								}
+							</div>
+						</div>
+					}
+
+					<!-- Texture -->
+					@if (textures().length > 0) {
+						<div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-4">
+							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
+								Texture
+							</h3>
+							<div class="flex flex-wrap gap-1.5">
+								@for (texture of textures(); track texture.id) {
+									<button
+										type="button"
+										[attr.aria-pressed]="isFilterSelected('texture', texture.name)"
+										(click)="toggleFilter('texture', texture.name)"
+										[class]="
+											isFilterSelected('texture', texture.name)
+												? 'px-2.5 py-1.5 bg-primary text-on-primary border border-primary font-label text-xs font-semibold cursor-pointer transition-colors'
+												: 'px-2.5 py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label text-xs font-semibold hover:bg-surface-container-high cursor-pointer transition-colors'
+										"
+									>
+										{{ texture.name }}
+									</button>
+								}
+							</div>
+						</div>
+					}
+
+					<!-- Color Swatches -->
+					@if (colors().length > 0) {
+						<div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-4">
+							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
+								Color
+							</h3>
+							<div class="flex flex-wrap gap-2">
+								@for (color of colors(); track color.id) {
+									<button
+										type="button"
+										[title]="color.name"
+										[attr.aria-label]="color.name"
+										[attr.aria-pressed]="isFilterSelected('color', color.code)"
+										(click)="toggleFilter('color', color.code)"
+										[style.backgroundColor]="color.code"
+										[class]="
+											isFilterSelected('color', color.code)
+												? 'w-7 h-7 rounded-full border-2 border-primary ring-2 ring-primary ring-offset-2 ring-offset-surface-container-lowest cursor-pointer transition-transform scale-105'
+												: 'w-7 h-7 rounded-full border border-outline-variant hover:border-primary cursor-pointer transition-transform hover:scale-105'
+										"
+									></button>
+								}
+							</div>
+						</div>
+					}
+
+					<!-- Length (Inches) -->
+					<div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-4">
+						<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
+							Length (Inches)
+						</h3>
+						<div class="grid grid-cols-4 gap-1.5">
+							@for (length of lengths; track length) {
+								<button
+									type="button"
+									[attr.aria-pressed]="isFilterSelected('length', length)"
+									(click)="toggleFilter('length', length)"
+									[class]="
+										isFilterSelected('length', length)
+											? 'py-1.5 bg-primary text-on-primary border border-primary font-mono text-xs cursor-pointer transition-colors'
+											: 'py-1.5 border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-mono text-xs hover:bg-surface-container-high cursor-pointer transition-colors'
+									"
+								>
+									{{ length }}"
+								</button>
+							}
+						</div>
+					</div>
+
+					<!-- Price Range Slider -->
+					<div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-4">
+						<div class="flex items-center justify-between">
+							<h3 class="font-label text-xs font-semibold uppercase tracking-wider text-on-surface">
+								Price Range
+							</h3>
+							<span class="font-mono text-xs text-primary tabular-nums">
+								${{ form.controls.filters.controls.min_price.getRawValue() }} – ${{
+									form.controls.filters.controls.max_price.getRawValue()
+								}}
+							</span>
+						</div>
+						<mat-slider
+							min="0"
+							max="600"
+							step="10"
+							[displayWith]="priceLabel"
+							class="w-full!"
+						>
+							<input formControlName="min_price" matSliderStartThumb />
+							<input formControlName="max_price" matSliderEndThumb />
+						</mat-slider>
+					</div>
+				</div>
+			</form>
+		</aside>
+
+		<!-- Right Collection Results Area -->
+		<section class="lg:col-span-9 flex flex-col gap-6">
+			<!-- Results Toolbar (Sticky on Mobile below Navbar) -->
 			<div
-				class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5"
+				class="sticky top-16 z-30 lg:static bg-surface-container-lowest/95 lg:bg-surface-container-lowest backdrop-blur-sm lg:backdrop-blur-none border border-outline-variant px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm lg:shadow-none"
 			>
-				@for (wig of wigs().data; track wig.id) {
-				<web-wig-card [wig]="wig"/>}
+				<p class="font-body text-sm text-on-surface-variant tabular-nums">
+					Showing
+					<span class="font-semibold text-on-surface">{{ wigs().data.length }}</span>
+					of
+					<span class="font-semibold text-on-surface">{{ wigs().meta.total }}</span>
+					wigs
+				</p>
+
+				<button
+					type="button"
+					(click)="mobileFiltersOpen.set(!mobileFiltersOpen())"
+					class="lg:hidden inline-flex items-center gap-2 px-4 py-2 border border-outline bg-surface-container-lowest text-on-surface font-label text-xs font-semibold uppercase tracking-wider hover:bg-surface-container-high cursor-pointer"
+				>
+					<span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+					<span>{{ mobileFiltersOpen() ? 'Hide Filters' : 'Filters' }}</span>
+				</button>
 			</div>
-			<mat-paginator
-				class="mt-8"
-				[pageIndex]="wigs().meta.current_page - 1"
-				[pageSize]="wigs().meta.per_page"
-				[length]="wigs().meta.total"
-				[pageSizeOptions]="[10, 20, 30, 40, 50]"
-				(page)="form.controls.filters.patchValue({ page: $event.pageIndex + 1 })"
-			></mat-paginator>
-		</div>
-	</mat-sidenav-content>
-</mat-sidenav-container>
+
+			<!-- 3-Column Product Grid -->
+			@if (wigs().data.length > 0) {
+				<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+					@for (wig of wigs().data; track wig.id) {
+						<web-wig-card [wig]="wig" />
+					}
+				</div>
+			} @else {
+				<div
+					class="bg-surface-container-lowest border border-outline-variant py-16 px-6 text-center flex flex-col items-center gap-4"
+				>
+					<span
+						class="material-symbols-outlined text-[40px] text-on-surface-variant"
+						aria-hidden="true"
+						>search_off</span
+					>
+					<h2 class="font-headline text-2xl font-semibold text-on-surface">
+						No wigs match your filters
+					</h2>
+					<p class="font-body text-sm text-on-surface-variant max-w-md">
+						Try adjusting your search query, length, texture, or price range to see more units.
+					</p>
+					<button
+						type="button"
+						(click)="clearFilters()"
+						class="inline-flex items-center justify-center px-6 py-2.5 bg-primary text-on-primary font-label text-xs font-semibold uppercase tracking-wider hover:bg-primary-container transition-colors cursor-pointer"
+					>
+						Clear All Filters
+					</button>
+				</div>
+			}
+
+			<!-- Paginator -->
+			<div class="bg-surface-container-lowest border border-outline-variant px-4 py-1">
+				<mat-paginator
+					[pageIndex]="wigs().meta.current_page - 1"
+					[pageSize]="wigs().meta.per_page"
+					[length]="wigs().meta.total"
+					[pageSizeOptions]="[10, 20, 30, 40, 50]"
+					(page)="form.controls.filters.patchValue({ page: $event.pageIndex + 1 })"
+				></mat-paginator>
+			</div>
+		</section>
+	</div>
+</div>

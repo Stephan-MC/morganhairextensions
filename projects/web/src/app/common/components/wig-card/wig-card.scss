@@ -2,11 +2,9 @@
 
 :host {
   display: block;
+  height: 100%;
 
-  .enter {
-    @apply transition-discrete starting:opacity-0 starting:text-5xl text-lg duration-300;
+  .icon-filled {
+    font-variation-settings: 'FILL' 1;
   }
-
-  .leave {}
 }
-

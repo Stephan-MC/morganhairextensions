@@ -1,4 +1,4 @@
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
@@ -11,6 +11,7 @@ import { WigCard } from "../common/components/wig-card/wig-card";
 	selector: "web-landing",
 	imports: [MatButtonModule, MatIconModule, RouterLink, WigCard],
 	templateUrl: "./landing.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./landing.page.scss",
 })
 export class LandingPage {
