@@ -203,9 +203,9 @@
 			<mat-paginator
 				(page)="handlePaginationEvent($event)"
 				[showFirstLastButtons]="true"
-				[length]="meta()?.total"
+				[length]="$safeNavigationMigration(meta()?.total)"
 				[pageIndex]="(meta()?.current_page || 1) - 1"
-				[pageSize]="meta()?.per_page"
+				[pageSize]="$safeNavigationMigration(meta()?.per_page)"
 			/>
 		</div>
 		<!-- Bottom Margin for Scroll Space -->
