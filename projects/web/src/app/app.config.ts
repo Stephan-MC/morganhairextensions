@@ -16,8 +16,9 @@ import {
 	withInterceptors,
 } from "@angular/common/http";
 import {
-	provideClientHydration,
-	withEventReplay,
+  provideClientHydration,
+  withEventReplay,
+  withNoIncrementalHydration
 } from "@angular/platform-browser";
 import { routes } from "./app.routes";
 import { ENVIRONMENT, morganInterceptor } from "shared";
@@ -33,7 +34,7 @@ export const appConfig: ApplicationConfig = {
 				scrollPositionRestoration: "enabled",
 			}),
 		),
-		provideClientHydration(withEventReplay()),
+		provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
 		provideHttpClient(withFetch(), withInterceptors([morganInterceptor])),
 		{
 			provide: ENVIRONMENT,

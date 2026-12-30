@@ -8,8 +8,9 @@ import { ENVIRONMENT } from "shared";
 
 import { routes } from "./app.routes";
 import {
-	provideClientHydration,
-	withEventReplay,
+  provideClientHydration,
+  withEventReplay,
+  withNoIncrementalHydration
 } from "@angular/platform-browser";
 import { environment } from "../environments/environment";
 import { provideHttpClient, withFetch } from "@angular/common/http";
@@ -19,7 +20,7 @@ export const appConfig: ApplicationConfig = {
 		provideBrowserGlobalErrorListeners(),
 		provideZonelessChangeDetection(),
 		provideRouter(routes, withComponentInputBinding()),
-		provideClientHydration(withEventReplay()),
+		provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
 		provideHttpClient(withFetch()),
 		{
 			provide: ENVIRONMENT,
