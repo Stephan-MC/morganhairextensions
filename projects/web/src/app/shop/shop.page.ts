@@ -56,6 +56,12 @@ export class ShopPage {
 	lengths = Array.from({ length: 14 }).map((_, i) => 6 + i * 2);
 
 	readonly mobileFiltersOpen = signal(false);
+	readonly draftMinPrice = signal(
+		Number(this.#route.snapshot.queryParams["min_price"]) || 0,
+	);
+	readonly draftMaxPrice = signal(
+		Number(this.#route.snapshot.queryParams["max_price"]) || 600,
+	);
 
 	form = this.#fb.group({
 		q: this.#fb.control(this.#route.snapshot.queryParams["q"] ?? "", {
@@ -99,7 +105,9 @@ export class ShopPage {
 				takeUntilDestroyed(),
 				debounceTime(500),
 				map((q) => ({ q })),
-				tap(() =>
+				tap(() => {
+					this.draftMinPrice.set(0);
+					this.draftMaxPrice.set(600);
 					this.form.controls.filters.reset(
 						{
 							color: null,
@@ -112,8 +120,8 @@ export class ShopPage {
 							page: 1,
 						},
 						{ emitEvent: false },
-					),
-				),
+					);
+				}),
 				mergeWith(
 					this.form.controls.filters.valueChanges.pipe(
 						map((value) => ({
@@ -153,6 +161,8 @@ export class ShopPage {
 	}
 
 	clearFilters() {
+		this.draftMinPrice.set(0);
+		this.draftMaxPrice.set(600);
 		this.form.controls.q.setValue("", { emitEvent: false });
 		this.form.controls.filters.patchValue({
 			color: null,
@@ -162,6 +172,14 @@ export class ShopPage {
 			hair_type: null,
 			min_price: 0,
 			max_price: 600,
+			page: 1,
+		});
+	}
+
+	commitPriceRange() {
+		this.form.controls.filters.patchValue({
+			min_price: this.draftMinPrice(),
+			max_price: this.draftMaxPrice(),
 			page: 1,
 		});
 	}
