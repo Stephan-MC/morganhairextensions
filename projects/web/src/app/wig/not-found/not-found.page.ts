@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, ChangeDetectionStrategy } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
 	FormSubmittedEvent,
@@ -23,6 +23,7 @@ import { filter, switchMap } from "rxjs";
 		ReactiveFormsModule,
 	],
 	templateUrl: "./not-found.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./not-found.page.scss",
 })
 export class NotFoundPage {

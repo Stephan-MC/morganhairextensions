@@ -1,11 +1,12 @@
 import { CurrencyPipe, NgOptimizedImage } from "@angular/common";
 import {
-	Component,
-	effect,
-	inject,
-	signal,
-	type TemplateRef,
-	viewChild,
+  Component,
+  effect,
+  inject,
+  signal,
+  type TemplateRef,
+  viewChild,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { FormField, form } from "@angular/forms/signals";
@@ -35,6 +36,7 @@ import { type Model, Wig } from "shared";
 		NgOptimizedImage,
 	],
 	templateUrl: "./wigs.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./wigs.page.scss",
 })
 export class WigsPage {

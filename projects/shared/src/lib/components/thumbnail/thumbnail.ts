@@ -1,10 +1,11 @@
-import { Component, input } from "@angular/core";
+import { Component, input, ChangeDetectionStrategy } from "@angular/core";
 import { Model } from "../../types";
 
 @Component({
 	selector: "morgan-thumbnail",
 	imports: [],
 	templateUrl: "./thumbnail.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./thumbnail.css",
 })
 export class Thumbnail {

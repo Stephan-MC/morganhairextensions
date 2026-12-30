@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, ChangeDetectionStrategy } from "@angular/core";
 import { MatInputModule } from "@angular/material/input";
 import { MatButtonModule } from "@angular/material/button";
 import {
@@ -17,6 +17,7 @@ import { HttpErrorResponse } from "@angular/common/http";
 	selector: "web-contact",
 	imports: [MatInputModule, MatButtonModule, FormField],
 	templateUrl: "./contact.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./contact.page.scss",
 })
 export class ContactPage {

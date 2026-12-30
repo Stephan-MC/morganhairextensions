@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, ChangeDetectionStrategy } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { FormField, form, required } from "@angular/forms/signals";
 import { MatButtonModule } from "@angular/material/button";
@@ -31,6 +31,7 @@ import { Location } from "@angular/common";
 		FormField,
 	],
 	templateUrl: "./checkout.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./checkout.page.scss",
 })
 export class CheckoutPage {

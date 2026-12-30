@@ -1,5 +1,5 @@
 import { HttpClient, type HttpErrorResponse } from "@angular/common/http";
-import { Component, DestroyRef, inject, signal } from "@angular/core";
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from "@angular/core";
 import {
 	FormField,
 	form,
@@ -40,6 +40,7 @@ import { type Model, Thumbnail, Wig } from "shared";
 		Thumbnail,
 	],
 	templateUrl: "./wig-length-dialog.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./wig-length-dialog.scss",
 })
 export class WigLengthDialog {

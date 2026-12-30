@@ -1,10 +1,11 @@
 import {
-	Component,
-	DOCUMENT,
-	Inject,
-	inject,
-	Renderer2,
-	signal,
+  Component,
+  DOCUMENT,
+  Inject,
+  inject,
+  Renderer2,
+  signal,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { MatBadgeModule } from "@angular/material/badge";
@@ -44,6 +45,7 @@ import { Cart } from "./common/components/cart/cart";
 		Cart,
 	],
 	templateUrl: "./app.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./app.scss",
 })
 export class App {

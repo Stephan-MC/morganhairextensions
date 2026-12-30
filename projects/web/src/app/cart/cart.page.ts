@@ -4,7 +4,7 @@ import {
 	NgPlural,
 	NgPluralCase,
 } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormField, MatInputModule } from "@angular/material/input";
@@ -30,6 +30,7 @@ import { Cart } from "../common/services/cart";
 		NgOptimizedImage,
 	],
 	templateUrl: "./cart.page.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./cart.page.scss",
 })
 export class CartPage {

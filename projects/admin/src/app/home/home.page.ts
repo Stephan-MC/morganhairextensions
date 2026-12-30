@@ -1,6 +1,6 @@
 import { BreakpointObserver, Breakpoints } from "@angular/cdk/layout";
 import { DecimalPipe } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
@@ -16,6 +16,7 @@ import { Order, Wig } from "shared";
 	selector: "admin-home",
 	templateUrl: "./home.page.ng.html",
 	styleUrl: "./home.page.scss",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [
 		DecimalPipe,
 		MatGridListModule,

@@ -1,5 +1,5 @@
 import { CurrencyPipe, NgOptimizedImage } from "@angular/common";
-import { Component, inject, output } from "@angular/core";
+import { Component, inject, output, ChangeDetectionStrategy } from "@angular/core";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { MatButtonModule } from "@angular/material/button";
 import { RouterLink } from "@angular/router";
@@ -11,6 +11,7 @@ import { Cart as CartService } from "../../services/cart";
 	selector: "web-cart",
 	imports: [RouterLink, CurrencyPipe, MatButtonModule, NgOptimizedImage],
 	templateUrl: "./cart.ng.html",
+	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./cart.scss",
 })
 export class Cart {
