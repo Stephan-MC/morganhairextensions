@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+/* Allow position: sticky inside the page shell (header, shop filters, etc.) */
+mat-sidenav-container,
+mat-sidenav-content {
+  overflow: visible !important;
+}
