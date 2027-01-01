@@ -1,4 +1,8 @@
-import { IMAGE_CONFIG, provideCloudflareLoader } from "@angular/common";
+import {
+	IMAGE_CONFIG,
+	IMAGE_LOADER,
+	type ImageLoaderConfig,
+} from "@angular/common";
 import {
 	provideHttpClient,
 	withFetch,
@@ -29,8 +33,31 @@ export const appConfig: ApplicationConfig = {
 		provideZonelessChangeDetection(),
 		// Only enable Cloudflare Image Transformations in production since local dev
 		// (cdn.morganhairextensions.localhost) does not serve /cdn-cgi/image/.
+		// Custom IMAGE_LOADER strips the CDN origin from full API URLs because Angular's
+		// built-in provideCloudflareLoader expects relative paths and rejects absolute URLs.
 		...(environment.production
-			? [provideCloudflareLoader(`https://cdn.${environment.domain}`)]
+			? [
+					{
+						provide: IMAGE_LOADER,
+						useValue: (config: ImageLoaderConfig) => {
+							const origin = `https://cdn.${environment.domain}`;
+							const path = config.src.startsWith(origin)
+								? config.src.slice(origin.length)
+								: config.src;
+
+							// Leave non-CDN absolute URLs untouched
+							if (/^https?:\/\//.test(path)) {
+								return path;
+							}
+
+							const normalized = path.startsWith("/") ? path : `/${path}`;
+							const params = config.width
+								? `width=${config.width},quality=80,format=auto`
+								: "quality=80,format=auto";
+							return `${origin}/cdn-cgi/image/${params}${normalized}`;
+						},
+					},
+				]
 			: []),
 		{
 			provide: IMAGE_CONFIG,
