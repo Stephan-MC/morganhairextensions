@@ -1,5 +1,45 @@
 # Changelog
 
+## [1.6.0](https://github.com/Stephan-MC/morganhairextensions/compare/v1.5.0...v1.6.0) (2027-01-01)
+
+
+### Features
+
+* Added Cloudflare image loader. ([29cd2cc](https://github.com/Stephan-MC/morganhairextensions/commit/29cd2cc70caf4721eb70027e131917f9c447aab9))
+* **web:** Added global Atelier overrides for Angular Material components ([fe40dfe](https://github.com/Stephan-MC/morganhairextensions/commit/fe40dfeb6db4877bc4c73077a68bc39e0e5d6e00))
+* **web:** Added legal and contact links to footer ([2bc65d1](https://github.com/Stephan-MC/morganhairextensions/commit/2bc65d1df30c53344998c35fe8dd9d05314053a3))
+* **web:** Added login and signup pages from Stitch design ([966cfb3](https://github.com/Stephan-MC/morganhairextensions/commit/966cfb3b6348fdbfd493ef8624f72e54e8952e5e))
+* **web:** Added Morgan Hair Atelier design tokens and fonts ([fdd2b65](https://github.com/Stephan-MC/morganhairextensions/commit/fdd2b65946eba47a36bc5442bc44a30c63df3a8e))
+* **web:** Added privacy policy, terms and conditions, and refund policy pages ([2b25a38](https://github.com/Stephan-MC/morganhairextensions/commit/2b25a38d50fc49032d7dd0b24525f0911bd3524d))
+* **web:** Linked navbar account icon to login page ([3b7bff0](https://github.com/Stephan-MC/morganhairextensions/commit/3b7bff078880e1b8bbde17be89bd9be919b75877))
+* **web:** Restricted Cloudflare image loader to production and capped breakpoints ([1fd2159](https://github.com/Stephan-MC/morganhairextensions/commit/1fd215985cd23aac0221fd814ba420fd4fe867a8))
+* **web:** Revamped about page to match Stitch Atelier design ([850614f](https://github.com/Stephan-MC/morganhairextensions/commit/850614f3065f11cc72ddb59ed711bd6dbca7b52b))
+* **web:** Revamped app shell header and footer ([2dc64e3](https://github.com/Stephan-MC/morganhairextensions/commit/2dc64e36307833239b887c7cbd10e116f10bead0))
+* **web:** Revamped checkout page to match Stitch Atelier design ([86aaf82](https://github.com/Stephan-MC/morganhairextensions/commit/86aaf82a680273701f2aa20b6b72f1a84828020a))
+* **web:** Revamped contact page to match Stitch Atelier design ([0fbff45](https://github.com/Stephan-MC/morganhairextensions/commit/0fbff4567d49e5dc99e933dab36d49431d05463d))
+* **web:** Revamped landing page and wig card component ([b7c7d85](https://github.com/Stephan-MC/morganhairextensions/commit/b7c7d85a26a2da71c0ab11028484892962354191))
+* **web:** Revamped shop collection page with sticky filters ([cdb75f6](https://github.com/Stephan-MC/morganhairextensions/commit/cdb75f683fb4cdb69d537d9c251128effd9cb8b7))
+* **web:** Revamped shopping cart page to match Stitch Atelier design ([eea717f](https://github.com/Stephan-MC/morganhairextensions/commit/eea717f8ff4eb94082a0d1ac5d3c35b244feaf60))
+* **web:** Switched shop filters to Material chips and commit-on-release slider ([f768996](https://github.com/Stephan-MC/morganhairextensions/commit/f768996707dab16a165faec9440e220f34ca2749))
+
+
+### Bug Fixes
+
+* ... ([331335e](https://github.com/Stephan-MC/morganhairextensions/commit/331335e745adff10b2bad11cd155b6c906a7d9fc))
+* ... ([abd0f91](https://github.com/Stephan-MC/morganhairextensions/commit/abd0f9177a93e5a040f868210a96d94969faa18d))
+* Added missing module from shared library ([546a00f](https://github.com/Stephan-MC/morganhairextensions/commit/546a00fe90696377eb2090bb2bc2bff0c7bad248))
+* Added missing module from shared library ([18de2a6](https://github.com/Stephan-MC/morganhairextensions/commit/18de2a66df7b988416de4b9dc966778d7e6dc13b))
+* **checkout:** Migrated checkout page form Field to FormField ([539469f](https://github.com/Stephan-MC/morganhairextensions/commit/539469f9f9b255f4df53d6f31bc4045fe15fa5a6))
+* Enforce bun 1.5.x on vercel ([ad6194d](https://github.com/Stephan-MC/morganhairextensions/commit/ad6194de81ed3256aac79bac14b9b53423fd3b9e))
+* Fixed build command for vercel ([77acab6](https://github.com/Stephan-MC/morganhairextensions/commit/77acab661e859ce4834ff50cd902ffcdff4f218c))
+* Minor patches ([cda43fd](https://github.com/Stephan-MC/morganhairextensions/commit/cda43fd7f3e729c40a37accd9e4ec517bb02064c))
+* Removed unused property from vercel config ([e1bd1c6](https://github.com/Stephan-MC/morganhairextensions/commit/e1bd1c62f96025f0f2aad8454c04fe290aabcc77))
+* Switched wig/* routes to server render mode ([ca87854](https://github.com/Stephan-MC/morganhairextensions/commit/ca87854b5b7783e71565f0ed89f431e93303afe0))
+* Updated image urls to use https ([7cf1186](https://github.com/Stephan-MC/morganhairextensions/commit/7cf1186df42fb9210d9624a4204b3b338e76b466))
+* Updated pages title in contact and about page ([38b2150](https://github.com/Stephan-MC/morganhairextensions/commit/38b215033b1a3ff0d98fb2b48d97ec126eb9f80f))
+* **vercel:** Update admin app route forwarding ([cf89023](https://github.com/Stephan-MC/morganhairextensions/commit/cf89023805bca3b9206438f949c75d5ca0a90a2d))
+* **web:** Allowed sticky positioning inside sidenav shell ([98fe2b9](https://github.com/Stephan-MC/morganhairextensions/commit/98fe2b9e84766781433573a2c75ac032ddfb194a))
+
 ## [1.5.0](https://github.com/Stephan-MC/morganhairextensions/compare/v1.4.0...v1.5.0) (2025-12-22)
 
 
