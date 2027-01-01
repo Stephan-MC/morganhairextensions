@@ -1,4 +1,4 @@
-import { CurrencyPipe } from "@angular/common";
+import { CurrencyPipe, NgOptimizedImage } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
@@ -25,6 +25,7 @@ import { Cart } from "../common/services/cart";
 	selector: "web-checkout",
 	imports: [
 		CurrencyPipe,
+		NgOptimizedImage,
 		MatInputModule,
 		MatButtonModule,
 		MatSelectModule,

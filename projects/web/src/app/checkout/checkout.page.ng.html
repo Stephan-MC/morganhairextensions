@@ -155,11 +155,15 @@
 					@for (item of cartItems(); track item.length.id) {
 						<div class="flex items-center justify-between gap-4">
 							<div class="flex items-center gap-3">
-								<img
-									[src]="item.length.thumbnail.url"
-									[alt]="item.name"
-									class="w-12 h-14 object-cover border border-outline-variant shrink-0 bg-surface-container"
-								/>
+								<div class="relative w-12 h-14 border border-outline-variant shrink-0 overflow-hidden bg-surface-container">
+									<img
+										[ngSrc]="item.length.thumbnail.url"
+										[alt]="item.name"
+										fill
+										sizes="160px"
+										class="w-full h-full object-cover"
+									/>
+								</div>
 								<div>
 									<p class="font-title text-sm font-semibold text-on-surface">{{ item.name }}</p>
 									<p class="font-body text-xs text-on-surface-variant">
