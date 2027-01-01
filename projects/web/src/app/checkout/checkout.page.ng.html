@@ -1,131 +1,234 @@
-<div class="container py-8 px-4 mx-auto max-w-2xl md:py-16">
-	<div class="flex flex-col items-center text-center">
-		<h1 class="text-3xl font-bold md:text-4xl font-display">
-			Shipping Information
-		</h1>
-		<p class="mt-2 text-base text-text-light/70 dark:text-text-dark/70">
-			Please enter your shipping address to proceed.
-		</p>
-		<div class="flex items-center mt-4 space-x-2 text-sm font-medium">
-			<span class="text-primary">Cart</span>
-			<span
-				class="text-sm material-symbols-outlined text-text-light/50 dark:text-text-dark/50"
-				>chevron_right</span
+<div class="min-h-screen bg-surface pb-24">
+	<!-- Minimal Step Progress Bar -->
+	<div class="bg-surface-container-low border-b border-outline-variant">
+		<div
+			class="max-w-6xl mx-auto px-page-margin py-4 flex items-center justify-center gap-4 sm:gap-6"
+		>
+			<a
+				routerLink="/cart"
+				class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors"
 			>
-			<span class="font-bold text-primary">Information</span>
-			<span
-				class="text-sm material-symbols-outlined text-text-light/50 dark:text-text-dark/50"
-				>chevron_right</span
-			>
-			<span class="text-text-light/50 dark:text-text-dark/50">Shipping</span>
-			<span
-				class="text-sm material-symbols-outlined text-text-light/50 dark:text-text-dark/50"
-				>chevron_right</span
-			>
-			<span class="text-text-light/50 dark:text-text-dark/50">Payment</span>
+				<span
+					class="w-6 h-6 bg-secondary-container text-primary flex items-center justify-center font-mono text-xs"
+				>
+					1
+				</span>
+				<span class="font-label text-xs font-semibold hidden sm:inline">Cart</span>
+			</a>
+			<span class="w-8 sm:w-12 h-px bg-outline-variant" aria-hidden="true"></span>
+			<div class="flex items-center gap-2">
+				<span
+					class="w-6 h-6 bg-primary text-on-primary flex items-center justify-center font-mono text-xs"
+				>
+					2
+				</span>
+				<span class="font-label text-xs font-semibold text-on-surface">Information</span>
+			</div>
+			<span class="w-8 sm:w-12 h-px bg-outline-variant" aria-hidden="true"></span>
+			<div class="flex items-center gap-2 text-on-surface-variant">
+				<span
+					class="w-6 h-6 border border-outline-variant flex items-center justify-center font-mono text-xs"
+				>
+					3
+				</span>
+				<span class="font-label text-xs font-semibold hidden sm:inline">Payment</span>
+			</div>
 		</div>
 	</div>
-	<div class="mt-12 mb-6 w-full">
-		<mat-tab-group class="border *:p-2">
-			<mat-tab label="Continue as Guest">
-				<h2 class="mb-3 text-xl">Enter shipping information below</h2>
-				<form
-					class="mt-6 space-y-6"
-					(submit)="[$event.preventDefault(), this.formSubject.next()]"
-					class="*:w-full"
-				>
+
+	<!-- Main Checkout Grid -->
+	<form
+		class="max-w-6xl mx-auto px-page-margin py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+		(submit)="[$event.preventDefault(), formSubject.next()]"
+	>
+		<!-- Left Column: Shipping Details & Notification Channel -->
+		<div class="lg:col-span-7 flex flex-col gap-6">
+			<!-- 1. Shipping Details -->
+			<section
+				class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4"
+			>
+				<h1 class="font-headline text-[28px] font-semibold text-on-surface mb-2">
+					Shipping Details
+				</h1>
+
+				<mat-form-field class="w-full">
+					<mat-label>Full Name</mat-label>
+					<input matInput [formField]="form.name" placeholder="Amara Okafor" />
+					@if (form.name().invalid()) {
+						@for (error of form.name().errors(); track error.kind) {
+							<mat-error>{{ error.message }}</mat-error>
+						}
+					}
+				</mat-form-field>
+
+				<mat-form-field class="w-full">
+					<mat-label>Address Line 1</mat-label>
+					<input matInput [formField]="form.address.line1" placeholder="Bonamoussadi, Rue 412" />
+					@if (form.address.line1().invalid()) {
+						@for (error of form.address.line1().errors(); track error.kind) {
+							<mat-error>{{ error.message }}</mat-error>
+						}
+					}
+				</mat-form-field>
+
+				<mat-form-field class="w-full">
+					<mat-label>Address Line 2 (Optional)</mat-label>
+					<input matInput [formField]="form.address.line2" placeholder="Apartment, suite, etc." />
+				</mat-form-field>
+
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<mat-form-field>
-						<mat-label>Full Name</mat-label>
-						<input matInput [formField]="form.name">
-						@if (form.name().invalid()) { @for (error of form.name().errors();
-						track error.kind) {
-						<mat-error>
-                  {{error.message}}
-                </mat-error>
-						} }
+						<mat-label>Country</mat-label>
+						<input matInput [formField]="form.address.country" placeholder="Cameroon" />
 					</mat-form-field>
-					<!-- <mat-form-field> -->
-					<!-- 	<mat-label>Email</mat-label> -->
-					<!-- 	<input matInput [FormFormField]="email"> -->
-					<!-- </mat-form-field> -->
 					<mat-form-field>
-						<mat-label>Adress line 1</mat-label>
-						<input matInput [formField]="form.address.line1">
+						<mat-label>Postal Code</mat-label>
+						<input matInput [formField]="form.address.zip" />
+					</mat-form-field>
+				</div>
+
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+					<mat-form-field>
+						<mat-label>City</mat-label>
+						<input matInput [formField]="form.address.city" placeholder="Douala" />
 					</mat-form-field>
 					<mat-form-field>
-						<mat-label>Adress line 2</mat-label>
-						<input matInput [formField]="form.address.line2">
+						<mat-label>State / Province</mat-label>
+						<input matInput [formField]="form.address.state" placeholder="Littoral" />
 					</mat-form-field>
-					<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-						<mat-form-field>
-							<mat-label>Country</mat-label>
-							<input matInput [formField]="form.address.country">
-						</mat-form-field>
-						<mat-form-field>
-							<mat-label>Postal code</mat-label>
-							<input matInput [formField]="form.address.zip">
-						</mat-form-field>
-					</div>
-					<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-						<mat-form-field>
-							<mat-label>City</mat-label>
-							<input matInput [formField]="form.address.city">
-						</mat-form-field>
-						<mat-form-field>
-							<mat-label>State/Province</mat-label>
-							<input matInput [formField]="form.address.state">
-						</mat-form-field>
-					</div>
-					<mat-form-field>
-						<mat-label>Notification Channel</mat-label>
-						<mat-select [formField]="form.notification_channel">
-							@for (channel of notification_channels; track channel.name) {
+				</div>
+			</section>
+
+			<!-- 2. Order Notifications -->
+			<section
+				class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4"
+			>
+				<h2 class="font-headline text-xl font-semibold text-on-surface">
+					Order Updates &amp; Contact
+				</h2>
+
+				<mat-form-field class="w-full">
+					<mat-label>Notification Channel</mat-label>
+					<mat-select [formField]="form.notification_channel">
+						@for (channel of notification_channels; track channel.name) {
 							<mat-option [value]="channel.value">
-								<div class="flex gap-2">
-									<span
-										class="{{ channel.icon }}"
-										role="img"
-										aria-hidden="true"
-									></span>
+								<div class="flex gap-2 items-center">
+									<span class="{{ channel.icon }}" role="img" aria-hidden="true"></span>
 									<span>{{ channel.name }}</span>
 								</div>
 							</mat-option>
-							}
-						</mat-select>
-					</mat-form-field>
-					<mat-form-field>
-						<mat-label>
-							@switch (form.notification_channel().value()) { @case ('whatsapp')
-							{ Contact } @case ('imessage') { Email or Phone } @default { Email
-							} }
-						</mat-label>
-						<input matInput [formField]="form.contact">
-						@if (form.contact().invalid()) { @for (error of
-						form.contact().errors(); track error) {
-						<mat-error>{{error.message}}</mat-error>} }
-					</mat-form-field>
-					<div>{{form.contact().valid()}}</div>
-					<div class="pt-6">
-						<button
-							matButton="filled"
-							type="submit"
-							class="rounded-none!"
-							[disabled]="!form().touched() || loading() || form().invalid()"
-						>
-							<div class="flex gap-1 items-center">
-								@if (loading()) {
-								<span
-									class="icon-[eos-icons--three-dots-loading]"
-									role="img"
-									aria-hidden="true"
-								></span>
-								}<span>Continue to Shipping Method</span>
+						}
+					</mat-select>
+				</mat-form-field>
+
+				<mat-form-field class="w-full">
+					<mat-label>
+						@switch (form.notification_channel().value()) {
+							@case ('whatsapp') { WhatsApp Number }
+							@case ('imessage') { Email or Phone }
+							@default { Email Address }
+						}
+					</mat-label>
+					<input matInput [formField]="form.contact" />
+					@if (form.contact().invalid()) {
+						@for (error of form.contact().errors(); track error) {
+							<mat-error>{{ error.message }}</mat-error>
+						}
+					}
+				</mat-form-field>
+			</section>
+		</div>
+
+		<!-- Right Column: Order Summary + Pay CTA -->
+		<aside
+			class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-6 lg:sticky lg:top-24"
+		>
+			<h2
+				class="font-headline text-[28px] font-semibold text-on-surface border-b border-outline-variant pb-3"
+			>
+				Order Summary
+			</h2>
+
+			<!-- Items -->
+			@if (cartItems().length > 0) {
+				<div class="flex flex-col gap-4">
+					@for (item of cartItems(); track item.length.id) {
+						<div class="flex items-center justify-between gap-4">
+							<div class="flex items-center gap-3">
+								<img
+									[src]="item.length.thumbnail.url"
+									[alt]="item.name"
+									class="w-12 h-14 object-cover border border-outline-variant shrink-0 bg-surface-container"
+								/>
+								<div>
+									<p class="font-title text-sm font-semibold text-on-surface">{{ item.name }}</p>
+									<p class="font-body text-xs text-on-surface-variant">
+										{{ item.length.value }}" · Qty {{ item.quantity }}
+									</p>
+								</div>
 							</div>
-						</button>
-					</div>
-				</form>
-			</mat-tab>
-			<mat-tab label="Log in / Register">Continue as Guest</mat-tab>
-		</mat-tab-group>
-	</div>
+							<span class="font-mono text-sm font-medium text-on-surface tabular-nums shrink-0">
+								{{ item.length.price * item.quantity | currency }}
+							</span>
+						</div>
+					}
+				</div>
+			} @else {
+				<p class="font-body text-sm text-on-surface-variant">
+					Your cart is empty.
+					<a routerLink="/shop" class="text-primary underline">Browse wigs</a>.
+				</p>
+			}
+
+			<!-- Totals -->
+			<div class="border-t border-outline-variant pt-4 flex flex-col gap-2">
+				<div class="flex items-center justify-between">
+					<span class="font-body text-sm text-on-surface-variant">Subtotal</span>
+					<span class="font-mono text-sm font-medium text-on-surface tabular-nums">
+						{{ subtotal() | currency }}
+					</span>
+				</div>
+				<div class="flex items-center justify-between">
+					<span class="font-body text-sm text-on-surface-variant">Estimated Shipping</span>
+					<span class="font-mono text-sm font-medium text-primary tabular-nums">
+						{{ shippingFee() | currency }}
+					</span>
+				</div>
+			</div>
+
+			<div class="border-t border-outline-variant pt-4 flex items-center justify-between">
+				<span class="font-title text-xl font-semibold text-on-surface">Total</span>
+				<span class="font-headline text-[28px] font-semibold text-on-surface tabular-nums">
+					{{ subtotal() + shippingFee() | currency }}
+				</span>
+			</div>
+
+			<button
+				matButton="filled"
+				type="submit"
+				class="w-full min-h-[48px]"
+				[disabled]="!form().touched() || loading() || form().invalid() || cartItems().length < 1"
+			>
+				<div class="flex gap-2 items-center justify-center">
+					@if (loading()) {
+						<span
+							class="icon-[eos-icons--three-dots-loading]"
+							role="img"
+							aria-hidden="true"
+						></span>
+					} @else {
+						<span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+					}
+					<span>Proceed to Payment · {{ subtotal() + shippingFee() | currency }}</span>
+				</div>
+			</button>
+
+			<div class="flex items-center justify-center gap-2 text-on-surface-variant">
+				<span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+					verified_user
+				</span>
+				<span class="font-body text-xs">256-bit SSL Encrypted · Easy Returns</span>
+			</div>
+		</aside>
+	</form>
 </div>

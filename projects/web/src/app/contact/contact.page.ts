@@ -12,10 +12,11 @@ import {
 import { firstValueFrom, map, catchError, of } from "rxjs";
 import { Contact } from "shared";
 import { HttpErrorResponse } from "@angular/common/http";
+import { RouterLink } from "@angular/router";
 
 @Component({
 	selector: "web-contact",
-	imports: [MatInputModule, MatButtonModule, FormField],
+	imports: [MatInputModule, MatButtonModule, FormField, RouterLink],
 	templateUrl: "./contact.page.ng.html",
 	changeDetection: ChangeDetectionStrategy.Eager,
 	styleUrl: "./contact.page.scss",

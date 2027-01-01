@@ -1,177 +1,242 @@
-<div class="px-2 mx-auto max-w-6xl sm:px-4">
-	<!-- PageHeading -->
-	<div class="flex flex-wrap gap-3 justify-between items-baseline pb-8">
-		<h1
-			class="text-4xl font-black tracking-tighter leading-tight dark:text-gray-100 text-[#333333] min-w-72"
+<div class="min-h-screen bg-surface pb-24">
+	<!-- Page Header -->
+	<section class="bg-surface-container-low border-b border-outline-variant py-8">
+		<div
+			class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row sm:items-end justify-between gap-4"
 		>
-			Your Shopping Cart
-		</h1>
-		<p class="text-lg text-gray-500 dark:text-gray-400">
-      {{items().length}}
-      <span [ngPlural]="items().length">
-        <ng-template ngPluralCase="one">item</ng-template>
-        <ng-template ngPluralCase="other">items</ng-template>
-      </span>
-    </p>
-	</div>
-	<div class="grid grid-cols-1 gap-8 py-3 lg:grid-cols-3 xl:gap-12">
-		<div class="overflow-x-auto" class="lg:col-span-2">
-			<mat-table [dataSource]="items()" matSort>
-				<!-- Product Column -->
-				<ng-container matColumnDef="name">
-					<mat-header-cell *matHeaderCellDef class="basis-full! md:basis-4/8!">
-						Item
-					</mat-header-cell>
-					<mat-cell
-						*matCellDef="let element"
-						class="basis-full! md:basis-4/8! max-md:border-none!"
-					>
-						<div class="flex col-span-2 gap-4 items-center w-full">
-							<div class="relative aspect-square size-24 shrink-0">
-								<img
-									[ngSrc]="element.length.thumbnail.url"
-									[alt]="`${element.length.value} inches, ${element.name}`"
-									fill
-									class="object-cover object-center"
-								>
-							</div>
-							<div class="flex-1">
-								<p class="text-base font-bold dark:text-gray-100 text-[#333333]">
-                  {{ element.name }}
-                </p>
-								<p class="text-sm text-gray-500 dark:text-gray-400">
-                  <span class="font-bold">
-                    {{ element.length.value }}
-                  </span>
-                  inches, {{ element.color.name }}
-                </p>
-								<button
-									class="mt-2 text-sm hover:underline text-primary"
-									(click)="removeItem(element)"
-								>
-									Remove
-								</button>
-							</div>
-						</div>
-					</mat-cell>
-					<mat-footer-cell *matFooterCellDef="let element">
-						<a
-							class="inline-block pt-4 text-sm font-medium leading-normal underline hover:no-underline text-primary"
-							matButton
-							routerLink="/shop"
-							>Continue Shopping</a
-						>
-					</mat-footer-cell>
-				</ng-container>
+			<div>
+				<nav
+					aria-label="Breadcrumb"
+					class="flex items-center gap-gutter-xs font-label text-xs font-semibold text-on-surface-variant mb-gutter-sm"
+				>
+					<a routerLink="/" class="hover:text-primary transition-colors">Home</a>
+					<span aria-hidden="true">/</span>
+					<span class="text-on-surface">Shopping Cart</span>
+				</nav>
+				<h1
+					class="font-headline text-[28px] md:text-[36px] font-semibold leading-tight text-on-surface"
+				>
+					Your Shopping Cart
+				</h1>
+				<p class="font-body text-sm text-on-surface-variant mt-gutter-xs tabular-nums">
+					{{ items().length }}
+					<span [ngPlural]="items().length">
+						<ng-template ngPluralCase="one">item</ng-template>
+						<ng-template ngPluralCase="other">items</ng-template>
+					</span>
+					@if (items().length > 0) {
+						<span>ready for express dispatch</span>
+					}
+				</p>
+			</div>
 
-				<!-- Price Column -->
-				<ng-container matColumnDef="length.price">
-					<mat-header-cell
-						*matHeaderCellDef
-						class="basis-1/8!"
-						mat-sort-header
-						sortActionDescription="Sort by price"
-					>
-						Price
-					</mat-header-cell>
-					<mat-cell *matCellDef="let element" class="basis-1/8! max-md:items-start! max-md:flex-col! max-md:justify-start!">
-            <span class="md:hidden">Price</span>
-            {{element.length.price | currency }}
-          </mat-cell>
-					<mat-footer-cell *matFooterCellDef="let element"></mat-footer-cell>
-				</ng-container>
-
-				<!-- Quantity Column -->
-				<ng-container matColumnDef="quantity">
-					<mat-header-cell *matHeaderCellDef class="basis-2/8!">
-						Quantity
-					</mat-header-cell>
-					<mat-cell
-						*matCellDef="let element"
-						class="basis-4/8! md:basis-2/8! items-center!"
-					>
-						<mat-form-field
-							class="[&>.mat-mdc-form-field-flex]:px-2! [&_button]:cursor-pointer"
-						>
-							<button matPrefix class="ps-2" (click)="decrement(element)">
-								-
-							</button>
-							<input
-								type="number"
-								[value]="element.quantity"
-								matInput
-								class="[-moz-appearance:textfield] [&::-webkit-outer-spin-button]:[-webkit-appearance:none]  [&::-webkit-inner-spin-button]:[-webkit-appearance:none] text-center"
-							>
-							<button matSuffix class="pe-2" (click)="increment(element)">
-								+
-							</button>
-						</mat-form-field>
-					</mat-cell>
-					<mat-footer-cell *matFooterCellDef="let element"></mat-footer-cell>
-				</ng-container>
-
-				<!-- Total Column -->
-				<ng-container matColumnDef="total">
-					<mat-header-cell *matHeaderCellDef class="basis-1/8!">
-						Total
-					</mat-header-cell>
-					<mat-cell *matCellDef="let element" class="basis-1/8! max-md:items-start! max-md:flex-col! max-md:justify-start!">
-            <span class="md:hidden">Total</span>
-            {{element.length.price * element.quantity | currency}} </mat-cell>
-					<mat-footer-cell *matFooterCellDef="let element"></mat-footer-cell>
-				</ng-container>
-
-				<mat-header-row
-					*matHeaderRowDef="columns"
-					class="max-md:hidden"
-				></mat-header-row>
-				<mat-row
-					*matRowDef="let row; columns: columns;"
-					class="*:py-2! sm:*:py-4! flex-wrap max-md:items-center"
-				></mat-row>
-				<mat-footer-row *matFooterRowDef="columns"></mat-footer-row>
-			</mat-table>
+			@if (total() >= 150) {
+				<div
+					class="bg-surface-container-lowest border border-outline-variant px-4 py-2.5 flex items-center gap-2"
+				>
+					<span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">
+						local_shipping
+					</span>
+					<span class="font-label text-xs font-semibold text-on-surface">
+						Complimentary Express Shipping Unlocked
+					</span>
+				</div>
+			}
 		</div>
-		<!-- Order Summary Card -->
-		<div class="lg:col-span-1 max-lg:order-first">
-			<div
-				class="p-6 space-y-4 rounded border border-(--mat-sys-outline) text-(--mat-sys-on-surface-container-low) bg-(--mat-sys-surface-container-low) dark:bg-background-dark"
-			>
-				<h2
-					class="pb-4 text-xl font-bold border-b border-gray-200 dark:border-gray-700"
-				>
-					Order Summary
-				</h2>
-				<div class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-					<div class="flex justify-between">
-						<span>Subtotal</span>
-						<span>{{ total() | currency }}</span>
-					</div>
-					<div class="flex justify-between">
-						<span>Estimated Shipping</span>
-						<span>{{ shippingFee() | currency }}</span>
-					</div>
-					<div class="flex justify-between">
-						<span>Taxes</span>
-						<span>$25.56</span>
-					</div>
-				</div>
-				<div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+	</section>
+
+	<!-- Main Cart + Summary Split -->
+	<section
+		class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+	>
+		<!-- Left Column: Cart Items List -->
+		<div class="lg:col-span-8 flex flex-col gap-4">
+			@if (items().length > 0) {
+				<div class="bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant">
+					<!-- Table Header -->
 					<div
-						class="flex justify-between text-lg font-bold dark:text-gray-100 text-[#333333]"
+						class="hidden sm:grid grid-cols-12 gap-4 px-6 py-3 bg-surface-container-low font-label text-xs font-semibold uppercase tracking-wider text-on-surface-variant"
 					>
-						<span>Total</span>
-						<span>{{ total() + shippingFee() | currency }}</span>
+						<span class="col-span-6">Item</span>
+						<span class="col-span-2 text-right">Price</span>
+						<span class="col-span-2 text-center">Quantity</span>
+						<span class="col-span-2 text-right">Total</span>
 					</div>
+
+					@for (item of items(); track item.length.id) {
+						<article class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center p-6">
+							<div class="sm:col-span-6 flex items-center gap-4">
+								<a
+									[routerLink]="['/wig', item.slug]"
+									class="relative w-20 h-24 border border-outline-variant shrink-0 overflow-hidden bg-surface-container"
+								>
+									<img
+										[ngSrc]="item.length.thumbnail.url"
+										[alt]="item.length.value + ' inches, ' + item.name"
+										fill
+										class="object-cover object-center"
+									/>
+								</a>
+								<div class="flex flex-col gap-1">
+									<a
+										[routerLink]="['/wig', item.slug]"
+										class="font-title text-base font-semibold text-on-surface hover:text-primary transition-colors"
+									>
+										{{ item.name }}
+									</a>
+									<p class="font-body text-xs text-on-surface-variant">
+										{{ item.length.value }}" · {{ item.color.name }}
+									</p>
+									<button
+										type="button"
+										(click)="removeItem(item)"
+										class="inline-flex items-center gap-1 font-label text-xs font-semibold text-on-surface-variant hover:text-red-700 w-fit mt-1 cursor-pointer transition-colors"
+									>
+										<span class="material-symbols-outlined text-[16px]" aria-hidden="true">
+											delete_outline
+										</span>
+										<span>Remove</span>
+									</button>
+								</div>
+							</div>
+
+							<div class="sm:col-span-2 sm:text-right font-mono text-sm text-on-surface tabular-nums">
+								<span class="sm:hidden font-body text-xs text-on-surface-variant mr-2">Price:</span>
+								{{ item.length.price | currency }}
+							</div>
+
+							<div class="sm:col-span-2 flex items-center sm:justify-center">
+								<div class="inline-flex items-center border border-outline bg-surface-container-lowest">
+									<button
+										type="button"
+										aria-label="Decrease quantity"
+										(click)="decrement(item)"
+										class="w-8 h-8 flex items-center justify-center text-on-surface hover:bg-surface-container-high cursor-pointer"
+									>
+										<span class="material-symbols-outlined text-[16px]" aria-hidden="true">
+											remove
+										</span>
+									</button>
+									<span class="w-8 text-center font-mono text-xs text-on-surface tabular-nums">
+										{{ item.quantity }}
+									</span>
+									<button
+										type="button"
+										aria-label="Increase quantity"
+										(click)="increment(item)"
+										class="w-8 h-8 flex items-center justify-center text-on-surface hover:bg-surface-container-high cursor-pointer"
+									>
+										<span class="material-symbols-outlined text-[16px]" aria-hidden="true">
+											add
+										</span>
+									</button>
+								</div>
+							</div>
+
+							<div
+								class="sm:col-span-2 sm:text-right font-mono text-sm font-semibold text-on-surface tabular-nums"
+							>
+								<span class="sm:hidden font-body text-xs font-normal text-on-surface-variant mr-2">
+									Total:
+								</span>
+								{{ item.length.price * item.quantity | currency }}
+							</div>
+						</article>
+					}
 				</div>
-				<a
-					routerLink="/checkout"
-					matButton="filled"
-					class="rounded-none!"
-					[disabled]="items().length < 1"
-					>Proceed to Checkout</a
+			} @else {
+				<div
+					class="bg-surface-container-lowest border border-outline-variant py-16 px-6 text-center flex flex-col items-center gap-4"
 				>
+					<span
+						class="material-symbols-outlined text-[40px] text-on-surface-variant"
+						aria-hidden="true"
+					>
+						shopping_bag
+					</span>
+					<h2 class="font-headline text-2xl font-semibold text-on-surface">
+						Your shopping cart is empty
+					</h2>
+					<p class="font-body text-sm text-on-surface-variant max-w-md">
+						Explore our virgin, raw, and single-donor lace wigs to find your next favorite look.
+					</p>
+					<a
+						routerLink="/shop"
+						class="inline-flex items-center justify-center px-6 py-2.5 bg-primary text-on-primary font-label text-xs font-semibold uppercase tracking-wider hover:bg-primary-container transition-colors"
+					>
+						Browse Collection
+					</a>
+				</div>
+			}
+
+			<div class="pt-2">
+				<a
+					routerLink="/shop"
+					class="inline-flex items-center gap-1.5 font-label text-sm font-semibold text-primary hover:underline"
+				>
+					<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+					<span>Continue Shopping</span>
+				</a>
 			</div>
 		</div>
-	</div>
+
+		<!-- Right Column: Order Summary -->
+		<aside
+			class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-6 lg:sticky lg:top-24"
+		>
+			<h2
+				class="font-headline text-[28px] font-semibold text-on-surface border-b border-outline-variant pb-3"
+			>
+				Order Summary
+			</h2>
+
+			<!-- Cost Breakdown -->
+			<div class="flex flex-col gap-3">
+				<div class="flex items-center justify-between">
+					<span class="font-body text-sm text-on-surface-variant">Subtotal</span>
+					<span class="font-mono text-sm font-medium text-on-surface tabular-nums">
+						{{ total() | currency }}
+					</span>
+				</div>
+				<div class="flex items-center justify-between">
+					<span class="font-body text-sm text-on-surface-variant">Estimated Shipping</span>
+					<span class="font-mono text-sm font-medium text-primary tabular-nums">
+						{{ shippingFee() | currency }}
+					</span>
+				</div>
+			</div>
+
+			<div class="flex items-center justify-between border-t border-outline-variant pt-4">
+				<span class="font-title text-xl font-semibold text-on-surface">Total</span>
+				<span class="font-headline text-[28px] font-semibold text-on-surface tabular-nums">
+					{{ total() + shippingFee() | currency }}
+				</span>
+			</div>
+
+			<a
+				routerLink="/checkout"
+				matButton="filled"
+				class="w-full min-h-[44px] flex! items-center! justify-center!"
+				[class.pointer-events-none]="items().length < 1"
+				[class.opacity-50]="items().length < 1"
+			>
+				Proceed to Checkout
+			</a>
+
+			<div class="flex flex-col gap-2 pt-1 text-on-surface-variant">
+				<div class="flex items-center gap-2">
+					<span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+						verified_user
+					</span>
+					<span class="font-body text-xs">Encrypted 256-bit SSL checkout</span>
+				</div>
+				<div class="flex items-center gap-2">
+					<span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+						autorenew
+					</span>
+					<span class="font-body text-xs">Unworn wig return guarantee</span>
+				</div>
+			</div>
+		</aside>
+	</section>
 </div>

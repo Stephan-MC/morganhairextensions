@@ -4,6 +4,7 @@
 	"installCommand": "bun install && bun run build shared",
 	"buildCommand": "bun x ng build admin && bun x ng build web",
 	"framework": "angular",
+	"bunVersion": "1.5.x",
 	"rewrites": [
 		{
 			"source": "/(.*)",
