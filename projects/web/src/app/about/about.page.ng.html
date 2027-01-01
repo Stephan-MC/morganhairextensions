@@ -1,162 +1,213 @@
-<div class="container mx-auto">
-	<div class="relative mt-8">
-		<div
-			class="w-full bg-center bg-no-repeat bg-cover aspect-[2/1]"
-			data-alt="Close up shot of a stylish, high-quality wig on a mannequin"
-			style="
-background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-P4M9-8Du6PUc4dRm78ba90NvRESuu6MhIORWnDOwcyBmEPlayaV4NYiJymgE_XbY6fdSBDSnw04kudK5S7r_13qPywNOcbOuJa9UUi2SXmq6aO6BjfYS94rI61NFTPQuXS6LTjb_9ag-63ODThsj3rPH3WgZlKN6YOvQcwXJgFQ0SqkKfNW_wYK6SIYOC_pMLa8cvT2rDpt-jpXq5N2wZPnArUXYUIhlphQYxDTeoO2U1s7nCMnuuRb3rbiRMBlWtCzbOjmSTtA');
-"
-		></div>
-		<div
-			class="flex absolute inset-0 flex-col justify-center items-center p-6 text-center bg-black/50"
-		>
+<div class="min-h-screen bg-surface pb-24">
+	<!-- Page Header -->
+	<section class="bg-surface-container-low border-b border-outline-variant py-8">
+		<div class="max-w-7xl mx-auto px-page-margin">
+			<nav
+				aria-label="Breadcrumb"
+				class="flex items-center gap-gutter-xs font-label text-xs font-semibold text-on-surface-variant mb-gutter-sm"
+			>
+				<a routerLink="/" class="hover:text-primary transition-colors">Home</a>
+				<span aria-hidden="true">/</span>
+				<span class="text-on-surface">About Us</span>
+			</nav>
 			<h1
-				class="text-4xl font-black leading-tight text-white md:text-5xl lg:text-6xl tracking-[-0.033em]"
+				class="font-headline text-[28px] md:text-[36px] font-semibold leading-tight text-on-surface"
 			>
 				More Than a Wig, It's My Story
 			</h1>
-			<h2
-				class="mt-2 text-sm font-normal leading-normal md:text-base text-white/90"
-			>
-				Discover the passion and dedication behind every strand.
-			</h2>
+			<p class="font-body text-sm text-on-surface-variant mt-gutter-xs max-w-prose">
+				Discover the passion and dedication behind every strand — curated from our atelier in
+				Bonamoussadi, Douala Cameroon.
+			</p>
 		</div>
-	</div>
-	<h2
-		class="px-4 pt-10 pb-3 font-bold leading-tight md:pt-16 text-[22px] tracking-[-0.015em]"
+	</section>
+
+	<!-- Meet The Founder -->
+	<section
+		class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
 	>
-		Meet The Founder
-	</h2>
-	<div class="flex p-4 @container">
-		<div
-			class="flex w-full flex-col gap-6 @[520px]:flex-row @[520px]:items-start"
-		>
+		<div class="lg:col-span-5">
 			<div
-				class="w-32 bg-center bg-no-repeat bg-cover aspect-square min-h-32 shrink-0"
-				data-alt="A portrait of Jane Doe, a woman with a warm smile, wearing one of her own wig designs."
-				style="
-        background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBQB-d5ili3ZoR2yN9AnmD9b-ipbABc2AzAoQ-QBudSsR2zTDYAAqjhf0IHhD4Nlk9B_NqccTOOI4Uj5a7z0Z4WAJ1WE0RJdPpuIMXJVMiw9MqYJifaHaczOzscR_sPGGNGycc8K79GclklgFv08sn7kFJGZE1flTYO4tOI3N9O098zoOQEwOP1PBdHTBe7pKHJWMsQIDdP-o3RMGDM9q1sMYoJInVerQgPUFSTnAwVHN02SRFODX3RYnTTxhDyP89sRbIx0EXoaA');
-      "
-			></div>
-			<div class="flex flex-col">
-				<p class="font-bold leading-tight text-[22px] tracking-[-0.015em]">
+				class="aspect-[3/4] w-full overflow-hidden border border-outline-variant bg-surface-container"
+			>
+				<img
+					src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBQB-d5ili3ZoR2yN9AnmD9b-ipbABc2AzAoQ-QBudSsR2zTDYAAqjhf0IHhD4Nlk9B_NqccTOOI4Uj5a7z0Z4WAJ1WE0RJdPpuIMXJVMiw9MqYJifaHaczOzscR_sPGGNGycc8K79GclklgFv08sn7kFJGZE1flTYO4tOI3N9O098zoOQEwOP1PBdHTBe7pKHJWMsQIDdP-o3RMGDM9q1sMYoJInVerQgPUFSTnAwVHN02SRFODX3RYnTTxhDyP89sRbIx0EXoaA"
+					alt="Juliet Morgan, Founder of Morgan Hair Extensions"
+					class="w-full h-full object-cover"
+				/>
+			</div>
+		</div>
+
+		<div class="lg:col-span-7 flex flex-col gap-6">
+			<div class="flex flex-col gap-gutter-xs">
+				<span class="font-label text-xs font-semibold uppercase tracking-wider text-primary">
+					Meet The Founder
+				</span>
+				<h2 class="font-headline text-[28px] md:text-[36px] font-semibold text-on-surface">
 					Juliet Morgan, Founder
+				</h2>
+			</div>
+
+			<div class="flex flex-col gap-4 max-w-prose">
+				<p class="font-body text-base leading-relaxed text-on-surface">
+					My journey into the world of wigs began not as a business venture, but as a personal quest
+					for confidence and self-expression. Every detail of this shop is infused with a passion
+					for quality and a deep understanding of what makes a wig truly special. This site is the
+					culmination of my love for empowering others through beautiful, high-quality hair.
 				</p>
-				<p
-					class="mt-2 text-base font-normal leading-normal text-text-light/80 dark:text-text-dark/80"
+				<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+					Special thanks to my lil brother for his incredible talent in developing this website and
+					bringing my vision to life.
+				</p>
+			</div>
+
+			<div class="pt-4 border-t border-outline-variant flex flex-wrap items-center gap-6">
+				<div class="flex items-center gap-2 text-on-surface-variant">
+					<span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">
+						location_on
+					</span>
+					<span class="font-body text-xs">Bonamoussadi, Douala Cameroon</span>
+				</div>
+				<a
+					routerLink="/contact"
+					class="inline-flex items-center gap-1.5 font-label text-sm font-semibold text-primary hover:underline"
 				>
-					My journey into the world of wigs began not as a business venture, but
-					as a personal quest for confidence and self-expression. Every detail
-					of this shop is infused with a passion for quality and a deep
-					understanding of what makes a wig truly special. This site is the
-					culmination of my love for empowering others through beautiful,
-					high-quality hair.
+					<span>Book an Atelier Consultation</span>
+					<span class="material-symbols-outlined text-[18px]" aria-hidden="true">
+						arrow_forward
+					</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- My Mission & Journey -->
+	<section class="bg-surface-container-low border-y border-outline-variant py-section">
+		<div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-8">
+			<div class="flex flex-col gap-gutter-xs">
+				<h2 class="font-headline text-[28px] md:text-[36px] font-semibold text-on-surface">
+					My Mission &amp; Journey
+				</h2>
+				<p class="font-body text-sm text-on-surface-variant max-w-prose">
+					Built with intention from the very first strand to the digital atelier experience.
 				</p>
-				<p
-					class="pt-4 mt-4 text-sm font-normal leading-normal border-t text-text-light/80 border-text-light/10 dark:text-text-dark/80 dark:border-text-dark/10"
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+				<article
+					class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 h-full"
 				>
-					Special thanks to my lil brother for his incredible talent in
-					developing this website and bringing my vision to life.
-				</p>
+					<div
+						class="w-10 h-10 bg-secondary-container text-primary flex items-center justify-center"
+					>
+						<span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+					</div>
+					<h3 class="font-headline text-[28px] font-semibold text-on-surface">The Vision</h3>
+					<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+						My mission is to provide high-quality, confidence-boosting wigs that empower my
+						customers to feel like the best version of themselves. We believe that everyone
+						deserves to express their identity freely and beautifully.
+					</p>
+				</article>
+
+				<article
+					class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 h-full"
+				>
+					<div
+						class="w-10 h-10 bg-secondary-container text-primary flex items-center justify-center"
+					>
+						<span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+					</div>
+					<h3 class="font-headline text-[28px] font-semibold text-on-surface">The Journey</h3>
+					<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+						From a single line of code to a curated collection of premium wigs, this journey has
+						been one of passion. Every product is selected with care, and the platform is built to
+						provide an intuitive, personal, and seamless shopping experience.
+					</p>
+				</article>
 			</div>
 		</div>
-	</div>
-	<h2
-		class="px-4 pt-10 pb-3 font-bold leading-tight md:pt-16 text-[22px] tracking-[-0.015em]"
-	>
-		My Mission &amp; Journey
-	</h2>
-	<div class="grid grid-cols-1 gap-8 px-4 md:grid-cols-2">
-		<div class="flex flex-col gap-4">
-			<div
-				class="w-full bg-center bg-no-repeat bg-cover aspect-video"
-				data-alt="A desk with a laptop showing code, with sketches of wig designs next to it"
-				style="
-background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXbpTX1kHWg5n56sxMOdZnML_DA2yx5a8n0r1lDkDFy75t1cfIVFXGZqdET_2BjFR9qRX5n_Kk-s1wssUqWQoRtyNSK38A0LKkBq1xgrAZ0zYOYFnhh19IWK9JFPQAOpLK6ZxWxpedo1NXxrwSYPfMEkclAnuGKugrQR5YbtqH1Z-JmTT3cVmD-YGd1dVKzAXCoSrVnQwYyc6bmrNBTonYfYbuEDjtH0ppnE31V9egGR4sOed7JIlhPHSrXPLlUikNDiRXd4Idzb8');
-"
-			></div>
-			<div>
-				<h3 class="text-lg font-bold">The Vision</h3>
-				<p class="mt-1 text-text-light/80 dark:text-text-dark/80">
-					My mission is to provide high-quality, confidence-boosting wigs that
-					empower my customers to feel like the best version of themselves. We
-					believe that everyone deserves to express their identity freely and
-					beautifully.
-				</p>
-			</div>
-		</div>
-		<div class="flex flex-col gap-4">
-			<div
-				class="w-full bg-center bg-no-repeat bg-cover aspect-video"
-				data-alt="A craftsman carefully working on a lace front wig, showing attention to detail"
-				style="
-background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZX8CX8xKnFRLM60x7keRMf8hQaAWgIfNguD2ORRCL4u_X6SaSY23AwCyeIQ4QWar71i_960aSkNJ5ZgOgMDYeu-dTZj6hR51ITk1lXB3PrhGUrsAPfEcFOrLdovfmAHuB3kJ_7cypxKlkemP52dJWjusq747V0xu994I-wbVHwnjOQdqUqbaE_p2AswwCUeQYsZTDu7KNTZ3D0E4I0fN7zdMJ2cNIem2uN7V9oBewE59mTU5nT0AD7cwLFhAjx1OaHJ8z5N8fG4c');
-"
-			></div>
-			<div>
-				<h3 class="text-lg font-bold">The Journey</h3>
-				<p class="mt-1 text-text-light/80 dark:text-text-dark/80">
-					From a single line of code to a curated collection of premium wigs,
-					this journey has been one of passion. Every product is selected with
-					care, and the platform is built to provide an intuitive, personal, and
-					seamless shopping experience.
-				</p>
-			</div>
-		</div>
-	</div>
-	<h2
-		class="px-4 pt-10 pb-3 font-bold leading-tight md:pt-16 text-[22px] tracking-[-0.015em]"
-	>
-		Our Commitment to Quality
-	</h2>
-	<div class="grid grid-cols-1 gap-8 px-4 text-center sm:grid-cols-3">
-		<div class="flex flex-col gap-3 items-center p-4">
-			<span class="text-4xl material-symbols-outlined text-primary"
-				>diamond</span
-			>
-			<h3 class="text-lg font-bold">Premium Materials</h3>
-			<p class="text-sm text-text-light/80 dark:text-text-dark/80">
-				We source only the finest human and synthetic hair to ensure a natural
-				look and lasting durability.
-			</p>
-		</div>
-		<div class="flex flex-col gap-3 items-center p-4">
-			<span class="text-4xl material-symbols-outlined text-primary"
-				>design_services</span
-			>
-			<h3 class="text-lg font-bold">Handcrafted Details</h3>
-			<p class="text-sm text-text-light/80 dark:text-text-dark/80">
-				Each wig is meticulously crafted with attention to detail, from the cap
-				construction to the final style.
-			</p>
-		</div>
-		<div class="flex flex-col gap-3 items-center p-4">
-			<span class="text-4xl material-symbols-outlined text-primary"
-				>verified_user</span
-			>
-			<h3 class="text-lg font-bold">Ethical Sourcing</h3>
-			<p class="text-sm text-text-light/80 dark:text-text-dark/80">
-				We are committed to ethical practices, ensuring our materials are
-				sourced responsibly and sustainably.
-			</p>
-		</div>
-	</div>
-	<div class="py-10 px-4 text-center md:py-16">
-		<div
-			class="flex flex-col gap-4 items-center p-8 bg-primary/10 dark:bg-primary/20"
-		>
-			<h2 class="text-2xl font-bold leading-tight tracking-[-0.015em]">
-				Ready to Find Your Perfect Style?
+	</section>
+
+	<!-- Our Commitment to Quality -->
+	<section class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-8">
+		<div class="flex flex-col gap-gutter-xs">
+			<h2 class="font-headline text-[28px] md:text-[36px] font-semibold text-on-surface">
+				Our Commitment to Quality
 			</h2>
-			<p class="max-w-xl text-text-light/80 dark:text-text-dark/80">
-				Explore our curated collection of high-quality wigs and discover the
-				confidence that comes with the perfect hair.
+			<p class="font-body text-sm text-on-surface-variant max-w-prose">
+				Every piece in our Bonamoussadi atelier is inspected for cuticle alignment, lace fineness,
+				and lasting wear.
 			</p>
-			<button
-				class="flex overflow-hidden justify-center items-center px-5 mt-2 h-12 text-base font-bold leading-normal text-white cursor-pointer min-w-[84px] max-w-[480px] bg-primary tracking-[0.015em]"
-			>
-				<span class="truncate">Shop Our Collection</span>
-			</button>
 		</div>
-	</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+			<article
+				class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 h-full"
+			>
+				<div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center">
+					<span class="material-symbols-outlined text-[20px]" aria-hidden="true">diamond</span>
+				</div>
+				<h3 class="font-title text-xl font-semibold text-on-surface">Premium Materials</h3>
+				<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+					We source only the finest human and synthetic hair to ensure a natural look and lasting
+					durability.
+				</p>
+			</article>
+
+			<article
+				class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 h-full"
+			>
+				<div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center">
+					<span class="material-symbols-outlined text-[20px]" aria-hidden="true">
+						design_services
+					</span>
+				</div>
+				<h3 class="font-title text-xl font-semibold text-on-surface">Handcrafted Details</h3>
+				<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+					Each wig is meticulously crafted with attention to detail, from the cap construction to
+					the final style.
+				</p>
+			</article>
+
+			<article
+				class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 h-full"
+			>
+				<div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center">
+					<span class="material-symbols-outlined text-[20px]" aria-hidden="true">
+						verified_user
+					</span>
+				</div>
+				<h3 class="font-title text-xl font-semibold text-on-surface">Ethical Sourcing</h3>
+				<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+					We are committed to ethical practices, ensuring our materials are sourced responsibly and
+					sustainably.
+				</p>
+			</article>
+		</div>
+	</section>
+
+	<!-- Bottom CTA Banner -->
+	<section class="max-w-7xl mx-auto px-page-margin">
+		<div
+			class="bg-surface-container-low border border-outline-variant p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+		>
+			<div class="flex flex-col gap-gutter-xs max-w-prose">
+				<h2 class="font-headline text-[28px] font-semibold text-on-surface">
+					Ready to Find Your Perfect Style?
+				</h2>
+				<p class="font-body text-sm text-on-surface-variant">
+					Explore our curated collection of high-quality wigs and discover the confidence that
+					comes with the perfect hair.
+				</p>
+			</div>
+			<a
+				routerLink="/shop"
+				class="inline-flex items-center justify-center gap-2 px-8 py-3 min-h-[44px] bg-primary text-on-primary font-label text-sm font-semibold shrink-0 transition-colors duration-150 hover:bg-primary-container"
+			>
+				<span>Shop Our Collection</span>
+				<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+			</a>
+		</div>
+	</section>
 </div>

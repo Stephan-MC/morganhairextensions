@@ -1,12 +1,10 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from "@angular/core";
+import { RouterLink } from "@angular/router";
 
 @Component({
-  selector: 'web-about',
-  imports: [],
-  templateUrl: './about.page.ng.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './about.page.scss',
+	selector: "web-about",
+	imports: [RouterLink],
+	templateUrl: "./about.page.ng.html",
+	styleUrl: "./about.page.scss",
 })
-export class AboutPage {
-
-}
+export class AboutPage {}
