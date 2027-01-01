@@ -82,4 +82,15 @@ export const routes: Routes = [
 				(m) => m.RefundPolicyPage,
 			),
 	},
+	{
+		path: "login",
+		title: "Sign In | Morgan Hair",
+		loadComponent: () => import("./login/login.page").then((m) => m.LoginPage),
+	},
+	{
+		path: "signup",
+		title: "Create Account | Morgan Hair",
+		loadComponent: () =>
+			import("./signup/signup.page").then((m) => m.SignupPage),
+	},
 ];
