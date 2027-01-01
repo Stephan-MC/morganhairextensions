@@ -1,4 +1,4 @@
-import { AsyncPipe, CurrencyPipe } from "@angular/common";
+import { AsyncPipe, CurrencyPipe, NgOptimizedImage } from "@angular/common";
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -15,7 +15,7 @@ import { Cart } from "../../services/cart";
 
 @Component({
 	selector: "web-wig-card",
-	imports: [AsyncPipe, CurrencyPipe, RouterLink],
+	imports: [AsyncPipe, CurrencyPipe, NgOptimizedImage, RouterLink],
 	templateUrl: "./wig-card.ng.html",
 	styleUrl: "./wig-card.scss",
 	changeDetection: ChangeDetectionStrategy.OnPush,
