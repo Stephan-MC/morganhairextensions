@@ -62,7 +62,11 @@
 		"vitest": "^5.0.0"
 	},
 	"engines": {
-		"node": "26.x"
+		"node": "26.x",
+		"runtime": {
+			"name": "Bun",
+			"version": "^1.4"
+		}
 	},
 	"trustedDependencies": [
 		"@parcel/watcher",
