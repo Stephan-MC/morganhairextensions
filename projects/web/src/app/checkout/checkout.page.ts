@@ -1,5 +1,6 @@
+import { CurrencyPipe } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
-import { Component, inject, signal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { FormField, form, required } from "@angular/forms/signals";
 import { MatButtonModule } from "@angular/material/button";
@@ -7,6 +8,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
 import { MatTabsModule } from "@angular/material/tabs";
+import { RouterLink } from "@angular/router";
 import {
 	catchError,
 	map,
@@ -18,17 +20,18 @@ import {
 } from "rxjs";
 import { environment } from "../../environments/environment";
 import { Cart } from "../common/services/cart";
-import { Location } from "@angular/common";
 
 @Component({
 	selector: "web-checkout",
 	imports: [
+		CurrencyPipe,
 		MatInputModule,
 		MatButtonModule,
 		MatSelectModule,
 		MatFormFieldModule,
 		MatTabsModule,
 		FormField,
+		RouterLink,
 	],
 	templateUrl: "./checkout.page.ng.html",
 	changeDetection: ChangeDetectionStrategy.Eager,
@@ -97,6 +100,13 @@ export class CheckoutPage {
 	);
 
 	cartItems = toSignal(this.#cart.cart$, { initialValue: [] });
+	subtotal = toSignal(this.#cart.total$, { initialValue: 0 });
+	shippingFee = computed(() =>
+		this.cartItems().reduce(
+			(acc, item) => acc + 0.1 * item.length.price * item.quantity,
+			0,
+		),
+	);
 
 	loading = toSignal(
 		this.formSubject.asObservable().pipe(
