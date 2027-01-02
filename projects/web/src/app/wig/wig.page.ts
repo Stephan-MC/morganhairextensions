@@ -12,7 +12,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatTabsModule } from "@angular/material/tabs";
 import { Meta, Title } from "@angular/platform-browser";
 import { Subject, switchMap } from "rxjs";
-import type { Model } from "shared";
+import { type Model, Thumbnail } from "shared";
 import { Cart } from "../common/services/cart";
 
 @Component({
@@ -23,6 +23,7 @@ import { Cart } from "../common/services/cart";
 		MatSelectModule,
 		MatButtonModule,
 		CurrencyPipe,
+		Thumbnail,
 		MatIconModule,
 	],
 	templateUrl: "./wig.page.ng.html",
