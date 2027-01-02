@@ -40,14 +40,19 @@ export const appConfig: ApplicationConfig = {
 					{
 						provide: IMAGE_LOADER,
 						useValue: (config: ImageLoaderConfig) => {
-							const origin = `https://cdn.${environment.domain}`;
-							const path = config.src.startsWith(origin)
-								? config.src.slice(origin.length)
-								: config.src;
+							const cdnHost = `cdn.${environment.domain}`;
+							const origin = `https://${cdnHost}`;
+							let path = config.src;
 
-							// Leave non-CDN absolute URLs untouched
-							if (/^https?:\/\//.test(path)) {
-								return path;
+							if (/^https?:\/\//.test(config.src)) {
+								const parsed = new URL(config.src);
+								if (parsed.hostname === cdnHost) {
+									// Handles both http:// and https:// CDN URLs from the API
+									path = `${parsed.pathname}${parsed.search}`;
+								} else {
+									// Upgrade non-CDN http:// URLs to avoid mixed-content blocks
+									return config.src.replace(/^http:\/\//, "https://");
+								}
 							}
 
 							const normalized = path.startsWith("/") ? path : `/${path}`;

@@ -16,6 +16,9 @@ export namespace Model {
 		original_media_id: string | null;
 		alt: string;
 		variants: Array<Omit<Media, "variants">>;
+
+		// The absolute path to the media (based on the url not filemanager)
+		path: string;
 	}
 
 	export enum DiscountType {
@@ -167,7 +170,7 @@ export namespace Model {
 		};
 	}
 
-	export interface Parting {}
+	export type Parting = {};
 
-	export interface Cap {}
+	export type Cap = {};
 }
