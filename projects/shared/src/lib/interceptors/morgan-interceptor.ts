@@ -6,15 +6,13 @@ import {
 } from "@angular/common/http";
 import { inject, PLATFORM_ID } from "@angular/core";
 import { catchError, EMPTY, switchMap } from "rxjs";
-import { Cookie } from "../services";
-import { ENVIRONMENT } from "../types";
 import { HTTP_SKIP_ON_SERVER } from "../contexts";
+import { ENVIRONMENT } from "../types";
 
 export const morganInterceptor: HttpInterceptorFn = (req, next) => {
 	const platformId = inject(PLATFORM_ID);
 	const isServer = isPlatformServer(platformId);
 	const environment = inject(ENVIRONMENT);
-	const cookies = inject(Cookie);
 	const http = inject(HttpClient);
 	const xsrfTokenExtractor = inject(HttpXsrfTokenExtractor);
 	const isApiRequest = new RegExp(
