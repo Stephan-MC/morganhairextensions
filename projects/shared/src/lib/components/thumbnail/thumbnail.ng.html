@@ -1,2 +1,44 @@
-@if (!!src()) {
-<img [src]="src()" [loading]="loading()" class="absolute size-full">}
+@if (src()) {
+	@if (useOptimizedImage()) {
+		@if (fill()) {
+			<img
+				[ngSrc]="src()"
+				[alt]="alt()"
+				fill
+				[sizes]="sizes()"
+				[priority]="priority()"
+				[loading]="priority() ? 'eager' : loading()"
+				[decoding]="decoding()"
+				[disableOptimizedSrcset]="disableOptimizedSrcset()"
+				[placeholder]="placeholder()"
+				[loaderParams]="loaderParams()"
+				[class]="'size-full object-center ' + (objectFit() === 'contain' ? 'object-contain' : 'object-cover') + ' ' + imgClass()"
+			/>
+		} @else {
+			<img
+				[ngSrc]="src()"
+				[alt]="alt()"
+				[width]="width()"
+				[height]="height()"
+				[sizes]="sizes()"
+				[priority]="priority()"
+				[loading]="priority() ? 'eager' : loading()"
+				[decoding]="decoding()"
+				[disableOptimizedSrcset]="disableOptimizedSrcset()"
+				[placeholder]="placeholder()"
+				[loaderParams]="loaderParams()"
+				[class]="'size-full object-center ' + (objectFit() === 'contain' ? 'object-contain' : 'object-cover') + ' ' + imgClass()"
+			/>
+		}
+	} @else {
+		<img
+			[src]="src()"
+			[alt]="alt()"
+			[attr.width]="fill() ? null : width()"
+			[attr.height]="fill() ? null : height()"
+			[attr.loading]="priority() ? 'eager' : loading()"
+			[attr.decoding]="decoding()"
+			[class]="'absolute inset-0 size-full object-center ' + (objectFit() === 'contain' ? 'object-contain' : 'object-cover') + ' ' + imgClass()"
+		/>
+	}
+}
