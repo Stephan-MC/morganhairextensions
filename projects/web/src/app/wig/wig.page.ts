@@ -57,45 +57,36 @@ export class WigPage {
 			.subscribe();
 
 		effect(() => {
-			this.#title.setTitle(this.wig()?.name || "Morgan Hair Wig");
+			const currentWig = this.wig();
+			this.#title.setTitle(currentWig?.name || "Morgan Hair Wig");
+
+			if (!currentWig) {
+				return;
+			}
+
+			this.#meta.updateTag({
+				id: "description",
+				name: "description",
+				content: currentWig.description,
+			});
+			this.#meta.updateTag({
+				id: "og:description",
+				property: "og:description",
+				content: currentWig.description,
+			});
+			this.#meta.updateTag({
+				id: "og:title",
+				property: "og:title",
+				content: currentWig.name,
+			});
+			if (currentWig.length?.thumbnail?.url) {
+				this.#meta.updateTag({
+					id: "og:image",
+					property: "og:image",
+					content: currentWig.length.thumbnail.url.replace(/^http:/, "https:"),
+				});
+			}
 		});
-	}
-
-	ngOnInit() {
-		if (this.wig()) {
-			this.#meta.addTags(
-				[
-					{
-						id: "description",
-						name: "description",
-						content: this.wig()?.description,
-					},
-
-					// OpenGrap
-					{
-						id: "og:description",
-						property: "og:description",
-						content: this.wig()?.description,
-					},
-					{
-						id: "og:title",
-						property: "og:title",
-						content: this.wig()?.name,
-					},
-					{
-						id: "og:image",
-						property: "og:image",
-						content: this.wig()?.length?.thumbnail.url.replace(
-							/^http:/,
-							"https:",
-						),
-					},
-				],
-				false,
-			);
-		} else {
-			console.log("redirecting");
-		}
 	}
 
 	addToCart() {

@@ -24,7 +24,7 @@ import {
 	withComponentInputBinding,
 	withInMemoryScrolling,
 } from "@angular/router";
-import { ENVIRONMENT, morganInterceptor } from "shared";
+import { browserInterceptor, ENVIRONMENT, serverInterceptor } from "shared";
 import { environment } from "../environments/environment";
 import { routes } from "./app.routes";
 
@@ -68,7 +68,7 @@ export const appConfig: ApplicationConfig = {
 			}),
 		),
 		provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
-		provideHttpClient(withInterceptors([morganInterceptor])),
+		provideHttpClient(withInterceptors([serverInterceptor, browserInterceptor])),
 		{
 			provide: ENVIRONMENT,
 			useValue: environment,
