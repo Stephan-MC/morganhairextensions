@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.7.0](https://github.com/Stephan-MC/morganhairextensions/compare/v1.6.0...v1.7.0) (2027-01-02)
+
+
+### Features
+
+* **shared:** Added server and browser HTTP interceptors ([0558390](https://github.com/Stephan-MC/morganhairextensions/commit/0558390bbc2aaba6a181f6fd820a168491d203c1))
+* **shared:** Revamped Thumbnail component with NgOptimizedImage support ([bb41ab0](https://github.com/Stephan-MC/morganhairextensions/commit/bb41ab02217a0b8ccf4cd00017455e81683688c8))
+* **web:** Used morgan-thumbnail for wig detail gallery ([83e039f](https://github.com/Stephan-MC/morganhairextensions/commit/83e039f2d3677fad46665c232886df76d803a1d0))
+* Wired server and browser interceptors into web and admin apps ([48e5bb1](https://github.com/Stephan-MC/morganhairextensions/commit/48e5bb1d513d7d9c2efd445391946e1ade6d5fbf))
+
+
+### Bug Fixes
+
+* **admin:** Added missing domain field to environment configs ([62d1252](https://github.com/Stephan-MC/morganhairextensions/commit/62d1252fafcafc3f5260c61851e3aa4a7c0da96b))
+* **shared:** Defaulted thumbnail placeholder input to false ([68d4eb0](https://github.com/Stephan-MC/morganhairextensions/commit/68d4eb09497d7ed5530983559e7e370897cf8515))
+* **web:** Enabled SSR data fetching and reactive meta tags for wig pages ([b6e1870](https://github.com/Stephan-MC/morganhairextensions/commit/b6e187008bc6ea1f16c7e529b69530f9a56d746d))
+* **web:** Handled full CDN URLs in custom Cloudflare IMAGE_LOADER ([a31bde9](https://github.com/Stephan-MC/morganhairextensions/commit/a31bde984508997e97e0bd8947a9afab61fa7025))
+* **web:** Matched CDN hostname regardless of scheme in IMAGE_LOADER ([2193a48](https://github.com/Stephan-MC/morganhairextensions/commit/2193a482f8752a2314fbce50182c142f52141e51))
+
+
+### Performance Improvements
+
+* **web:** Added lazy loading, async decoding, and sizes to image templates ([c9924e2](https://github.com/Stephan-MC/morganhairextensions/commit/c9924e27056a9be3afeeadf38f3293845de60e29))
+
 ## [1.6.0](https://github.com/Stephan-MC/morganhairextensions/compare/v1.5.0...v1.6.0) (2027-01-01)
 
 
