@@ -2,6 +2,7 @@ import {
 	IMAGE_CONFIG,
 	IMAGE_LOADER,
 	type ImageLoaderConfig,
+	provideCloudflareLoader,
 } from "@angular/common";
 import {
 	provideHttpClient,
@@ -31,39 +32,22 @@ export const appConfig: ApplicationConfig = {
 	providers: [
 		provideBrowserGlobalErrorListeners(),
 		provideZonelessChangeDetection(),
-		// Only enable Cloudflare Image Transformations in production since local dev
-		// (cdn.morganhairextensions.localhost) does not serve /cdn-cgi/image/.
-		// Custom IMAGE_LOADER strips the CDN origin from full API URLs because Angular's
-		// built-in provideCloudflareLoader expects relative paths and rejects absolute URLs.
+		// Use Angular's built-in Cloudflare loader in production with relative media paths.
+		// In local dev (cdn.morganhairextensions.localhost), prepend the local CDN origin
+		// without /cdn-cgi/image/ since local Laravel does not run Cloudflare transformations.
 		...(environment.production
-			? [
+			? [provideCloudflareLoader(`https://cdn.${environment.domain}`)]
+			: [
 					{
 						provide: IMAGE_LOADER,
 						useValue: (config: ImageLoaderConfig) => {
-							const cdnHost = `cdn.${environment.domain}`;
-							const origin = `https://${cdnHost}`;
-							let path = config.src;
-
-							if (/^https?:\/\//.test(config.src)) {
-								const parsed = new URL(config.src);
-								if (parsed.hostname === cdnHost) {
-									// Handles both http:// and https:// CDN URLs from the API
-									path = `${parsed.pathname}${parsed.search}`;
-								} else {
-									// Upgrade non-CDN http:// URLs to avoid mixed-content blocks
-									return config.src.replace(/^http:\/\//, "https://");
-								}
-							}
-
-							const normalized = path.startsWith("/") ? path : `/${path}`;
-							const params = config.width
-								? `width=${config.width},quality=80,format=auto`
-								: "quality=80,format=auto";
-							return `${origin}/cdn-cgi/image/${params}${normalized}`;
+							const normalized = config.src.startsWith("/")
+								? config.src
+								: `/${config.src}`;
+							return `https://cdn.${environment.domain}${normalized}`;
 						},
 					},
-				]
-			: []),
+				]),
 		{
 			provide: IMAGE_CONFIG,
 			useValue: {
@@ -84,7 +68,7 @@ export const appConfig: ApplicationConfig = {
 			}),
 		),
 		provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
-		provideHttpClient(withFetch(), withInterceptors([morganInterceptor])),
+		provideHttpClient(withInterceptors([morganInterceptor])),
 		{
 			provide: ENVIRONMENT,
 			useValue: environment,

@@ -5,7 +5,7 @@
 	<div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-container">
 		<a [routerLink]="['/wig', wig().slug]" class="relative block w-full h-full">
 			<img
-				[ngSrc]="wig().length.thumbnail.url"
+				[ngSrc]="wig().length.thumbnail.path"
 				[alt]="wig().name"
 				fill
 				sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
